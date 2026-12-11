@@ -1,0 +1,3687 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Micro-Solution Lab — Digital Lab & Classroom Hub</title>
+  <style>
+    :root {
+      --g950: #081C15;
+      --g900: #1B4332;
+      --g800: #2D6A4F;
+      --g700: #40916C;
+      --g200: #B7E4C7;
+      --g100: #D8F3DC;
+      --g50: #F1FAEE;
+      --amb-bg: #FFFBEB;
+      --amb-bd: #F59E0B;
+      --amb-dk: #B45309;
+      --rose: #E11D48;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-500: #64748B;
+      --slate-700: #334155;
+      --slate-900: #0F172A;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      font-family: 'Sarabun', 'Prompt', 'Tahoma', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    body { padding-bottom: 120px; }
+
+    /* Layout & Utility Classes */
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .gap-1 { gap: 4px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .w-full { width: 100%; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .font-bold { font-weight: 700; }
+    .font-semi { font-weight: 600; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13.5px; }
+    .text-base { font-size: 15px; }
+    .text-lg { font-size: 18px; }
+    .text-xl { font-size: 21px; }
+    .text-muted { color: var(--slate-500); }
+    .text-sci { color: var(--g900); }
+    .text-rose { color: var(--rose); }
+    .mt-1 { margin-top: 4px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-1 { margin-bottom: 4px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-4 > * + * { margin-top: 16px; }
+    .space-y-5 > * + * { margin-top: 20px; }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .col-span-3 { grid-column: span 3; }
+    .col-span-4 { grid-column: span 4; }
+    .col-span-5 { grid-column: span 5; }
+    .col-span-6 { grid-column: span 6; }
+    .col-span-7 { grid-column: span 7; }
+
+    @media (max-width: 960px) {
+      .lg-stack { grid-template-columns: 1fr !important; }
+      .lg-stack > * { grid-column: span 1 !important; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .sm-stack { grid-template-columns: 1fr !important; }
+      .sm-stack > * { grid-column: span 1 !important; }
+      .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, var(--g950), var(--g900), var(--g800));
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+      padding: 12px 0;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .pill-term { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25); color: var(--g100); }
+    .pill-status { background: rgba(245,158,11,0.22); border: 1px solid rgba(252,211,77,0.45); color: #FEF3C7; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      min-height: 38px;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; min-height: 32px; }
+    .btn-primary { background: var(--g900); color: #fff; }
+    .btn-primary:hover { background: var(--g800); }
+    .btn-sci { background: var(--g800); color: #fff; }
+    .btn-sci:hover { background: var(--g900); }
+    .btn-soft { background: var(--g100); color: var(--g900); border-color: var(--g200); }
+    .btn-soft:hover { background: var(--g200); }
+    .btn-ghost-white { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.28); }
+    .btn-ghost-white:hover { background: rgba(255,255,255,0.24); }
+    .btn-white { background: #fff; color: var(--g900); }
+    .btn-white:hover { background: var(--g50); }
+    .btn-neutral { background: var(--slate-100); color: var(--slate-700); border-color: var(--slate-300); }
+    .btn-neutral:hover { background: var(--slate-200); }
+    .btn-amber { background: #D97706; color: #fff; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-rose-outline { background: #fff; color: var(--rose); border-color: #FECDD3; }
+
+    /* Cards & Badges */
+    main { padding: 20px 0 32px; }
+    .card {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 4px 16px -4px rgba(27,67,50,0.08);
+    }
+    .card-top-sci { border-top: 4px solid var(--g800); }
+    .card-left-sci { border-left: 4px solid var(--g800); }
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--g900);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Inputs */
+    .student-input {
+      background: var(--amb-bg);
+      border: 1.5px solid var(--amb-bd);
+      color: var(--slate-900);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      width: 100%;
+    }
+    .student-input:focus {
+      outline: none;
+      border-color: var(--g800);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(45,106,79,0.2);
+    }
+    .std-input {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-300);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--slate-900);
+    }
+    .cell-input { width: 78px; text-align: center; padding: 5px 4px; font-size: 13.5px; border-radius: 8px; }
+    .cell-input-sm { width: 58px; text-align: center; padding: 4px 2px; font-size: 12.5px; border-radius: 6px; }
+    .input-error { border-color: var(--rose) !important; background: #FFF1F2 !important; }
+
+    /* Tabs */
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--slate-200);
+      background: #fff;
+      color: var(--g900);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+    .tab-btn.active { background: var(--g900); color: #fff; border-color: var(--g900); }
+    .tab-sub { font-size: 11px; font-weight: 400; opacity: 0.85; display: block; }
+    .t-tab-btn {
+      padding: 11px;
+      border-radius: 13px;
+      border: 1px solid var(--slate-200);
+      background: #fff;
+      color: var(--g900);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .t-tab-btn.active { background: var(--g900); color: #fff; border-color: var(--g900); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--slate-200); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: center; font-size: 13px; }
+    thead th { background: var(--g900); color: #fff; padding: 9px 7px; font-weight: 700; font-size: 12px; }
+    thead th.th-amber { background: #D97706; }
+    thead th.th-sci800 { background: var(--g800); }
+    tbody td { padding: 7px 6px; border-top: 1px solid var(--slate-200); }
+    .calc-cell { background: #F0FDF4; color: var(--g900); font-weight: 700; }
+    .active-time-row { background: #FEF3C7 !important; outline: 2px solid #F59E0B; }
+    .plateau-row { background: #ECFDF5 !important; }
+    .plateau-row td { color: #065F46; font-weight: 700; }
+
+    /* Answer Key Displays */
+    .ans-val-box {
+      background: #FEF3C7;
+      border: 1.5px solid #F59E0B;
+      color: #78350F;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-weight: 700;
+      display: inline-block;
+      min-width: 54px;
+    }
+    .ans-text-box {
+      background: #FFFBEB;
+      border: 1.5px solid #F59E0B;
+      color: var(--slate-900);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: pre-wrap;
+    }
+
+    /* Stats & Charts */
+    .stat-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 10px; padding: 9px 11px; }
+    .stat-box-green { background: #F0FDF4; border-color: var(--g200); }
+    .stat-box-amber { background: #FFFBEB; border-color: #FCD34D; }
+    .stat-box-purple { background: #F5F3FF; border-color: #DDD6FE; }
+    .stat-label { font-size: 11px; color: var(--slate-500); display: block; }
+    .stat-val { font-size: 14px; font-weight: 700; color: var(--g900); }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .chart-box-cryo { height: 320px; }
+    .chart-box-sm { height: 255px; }
+    .chart-box canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+    .reader-bar {
+      background: #F5F3FF;
+      border: 1px solid #DDD6FE;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .reader-input {
+      width: 90px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13.5px;
+      border: 2px solid #8B5CF6;
+      border-radius: 8px;
+      padding: 4px 6px;
+      color: #4C1D95;
+      background: #fff;
+    }
+
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .badge-ok { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+    .badge-err { background: #FFE4E6; color: #9F1239; border: 1px solid #FDA4AF; }
+    .badge-sci { background: var(--g100); color: var(--g900); border: 1px solid var(--g200); }
+    .badge-warn { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .badge-purple { background: #EDE9FE; color: #5B21B6; border: 1px solid #C4B5FD; }
+
+    .closed-banner {
+      background: #FFF1F2;
+      border: 2px solid #FB7185;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #881337;
+    }
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(255,255,255,0.97);
+      border-top: 1px solid var(--slate-200);
+      box-shadow: 0 -4px 18px rgba(0,0,0,0.08);
+      padding: 10px 0;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.62);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.22);
+      width: 100%;
+      max-width: 440px;
+      padding: 22px;
+    }
+    .modal-card-lg {
+      max-width: 1060px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+    .modal-head {
+      background: var(--g900);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-body { padding: 20px; overflow-y: auto; background: var(--slate-50); flex: 1; }
+
+    .toast {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 120;
+      background: var(--g900);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .toast.error { background: #BE123C; }
+    .toast.warning { background: #B45309; }
+
+    .room-card { background: #fff; border: 1px solid var(--slate-200); border-radius: 16px; padding: 15px; }
+    .term-card { border: 2px solid var(--slate-200); border-radius: 16px; padding: 14px; background: #fff; cursor: pointer; }
+    .term-card.managed { border-color: var(--g800); background: var(--g50); }
+    pre.code-box { background: #0F172A; color: #6EE7B7; padding: 14px; border-radius: 12px; overflow-x: auto; font-size: 12px; margin: 0; }
+
+    .score-row-box {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .score-num-input {
+      width: 68px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1.5px solid var(--g700);
+      border-radius: 8px;
+      padding: 5px 4px;
+      background: var(--g50);
+      color: var(--g900);
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #print-report-area, #print-report-area * { visibility: visible; }
+      #print-report-area { position: absolute; left: 0; top: 0; width: 100%; background: #fff; color: #000; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast-box" class="toast hidden" role="status"></div>
+  <div id="print-report-area" class="hidden"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="brand-icon" aria-hidden="true">🧪</div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <strong class="text-lg">Green Micro-Solution Lab</strong>
+            <span class="pill pill-term">ภาคเรียน <span id="header-active-term">2/2569</span></span>
+            <span class="pill pill-status" id="storage-pill">🟢 บันทึกในอุปกรณ์</span>
+          </div>
+          <div class="text-xs" style="color: #D8F3DC;">Digital Lab & Classroom Hub — ปฏิบัติการเคมี ม.4 เรื่องสารละลาย</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" class="btn btn-ghost-white" onclick="openStudentScoreModal()">🔍 ตรวจผล/คะแนน</button>
+        <button type="button" class="btn btn-white" id="btn-toggle-mode" onclick="handleModeToggleClick()">
+          <span id="btn-toggle-mode-text">🛡️ ระบบหลังบ้านครู</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== STUDENT VIEW ==================== -->
+    <div id="view-student" class="space-y-5">
+      <div id="room-closed-banner" class="closed-banner hidden">
+        <div style="font-size: 22px;">🔒</div>
+        <div>
+          <div class="font-bold text-sm">ห้องเรียนนี้ปิดรับการส่งงานชั่วคราว</div>
+          <div class="text-xs">นักเรียนสามารถกรอกข้อมูลและดูกราฟได้ตามปกติ แต่ยังไม่สามารถกดส่งผลการทดลองได้จนกว่าครูจะเปิดรับงาน</div>
+        </div>
+      </div>
+
+      <!-- Group Info Card -->
+      <section class="card card-top-sci">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="font-bold text-base text-sci">👥 ข้อมูลผู้ปฏิบัติการ</div>
+            <div class="text-xs text-muted">เลือกห้องเรียนและเลขที่ (1–40) เพื่อบันทึกและส่งผลการทดลอง</div>
+          </div>
+          <span id="draft-save-indicator" class="text-xs text-muted font-semi">💾 บันทึกร่างอัตโนมัติ</span>
+        </div>
+        <div class="grid grid-12 sm-stack">
+          <div class="col-span-3">
+            <label for="stu-room" class="block text-xs font-bold text-sci mb-2">ห้องเรียน <span class="text-rose">*</span></label>
+            <select id="stu-room" class="student-input" onchange="handleStudentRoomChange(); scheduleDraftSave();"></select>
+          </div>
+          <div class="col-span-3">
+            <label for="stu-group" class="block text-xs font-bold text-sci mb-2">เลขที่ (1–40) <span class="text-rose">*</span></label>
+            <select id="stu-group" class="student-input" onchange="clearFieldError('stu-group'); scheduleDraftSave();"></select>
+          </div>
+          <div class="col-span-6">
+            <label for="stu-members" class="block text-xs font-bold text-sci mb-2">ชื่อ-สกุล / สมาชิก</label>
+            <input type="text" id="stu-members" class="student-input" oninput="scheduleDraftSave()" placeholder="เช่น นายกิตติภพ ใจดี, น.ส.พรพิมล รักเรียน, นายธนากร สุขสันต์">
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Sub-Tabs -->
+      <div class="grid grid-3">
+        <button type="button" id="tab-btn-1" class="tab-btn active" onclick="switchStudentTab(1)">
+          <span style="font-size: 20px;">🔦</span>
+          <span><span class="tab-sub">แท็บที่ 1 • สารละลายซูโครส</span>โมดูล 1: Micro-Laser Refractometer</span>
+        </button>
+        <button type="button" id="tab-btn-2" class="tab-btn" onclick="switchStudentTab(2)">
+          <span style="font-size: 20px;">❄️</span>
+          <span><span class="tab-sub">แท็บที่ 2 • จุดเยือกแข็ง (3–5 นาที)</span>โมดูล 2: Micro-Cryoscopy Cup</span>
+        </button>
+        <button type="button" id="tab-btn-3" class="tab-btn" onclick="switchStudentTab(3)">
+          <span style="font-size: 20px;">✍️</span>
+          <span><span class="tab-sub">แท็บที่ 3 • สรุปเหตุผล & พิมพ์รายงาน</span>ใบกิจกรรมฐาน CER</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: MODULE 1 -->
+      <div id="stu-tab-1" class="space-y-5">
+        <div class="grid grid-12 lg-stack">
+          <div class="col-span-5 card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="font-bold text-base text-sci flex items-center gap-2">
+                  <span class="step-badge">1</span> สารละลายซูโครสมาตรฐาน
+                </div>
+                <span class="badge badge-sci">เตรียมหลอดละ 4.0 mL</span>
+              </div>
+              <p class="text-xs text-muted mb-3">กรอก <b>ตำแหน่งจุดแสงบนสเกล (ซม.)</b> ในช่องสีเหลือง ระบบคำนวณ Δx และสมการเส้นตรงอัตโนมัติ</p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ความเข้มข้น</th>
+                      <th>2.0M + น้ำ (mL)</th>
+                      <th class="th-amber">ตำแหน่งจุดแสง (ซม.)</th>
+                      <th class="th-sci800">Δx (ซม.)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="font-bold text-sci">0.0 M</td><td class="text-xs text-muted">0.0 + 4.0</td><td><input type="number" step="0.01" id="m1-pos-0" oninput="onModule1Input()" placeholder="5.0" class="student-input cell-input"></td><td class="calc-cell" id="m1-dx-0">—</td></tr>
+                    <tr><td class="font-bold text-sci">0.5 M</td><td class="text-xs text-muted">1.0 + 3.0</td><td><input type="number" step="0.01" id="m1-pos-1" oninput="onModule1Input()" placeholder="6.0" class="student-input cell-input"></td><td class="calc-cell" id="m1-dx-1">—</td></tr>
+                    <tr><td class="font-bold text-sci">1.0 M</td><td class="text-xs text-muted">2.0 + 2.0</td><td><input type="number" step="0.01" id="m1-pos-2" oninput="onModule1Input()" placeholder="7.0" class="student-input cell-input"></td><td class="calc-cell" id="m1-dx-2">—</td></tr>
+                    <tr><td class="font-bold text-sci">1.5 M</td><td class="text-xs text-muted">3.0 + 1.0</td><td><input type="number" step="0.01" id="m1-pos-3" oninput="onModule1Input()" placeholder="8.1" class="student-input cell-input"></td><td class="calc-cell" id="m1-dx-3">—</td></tr>
+                    <tr><td class="font-bold text-sci">2.0 M</td><td class="text-xs text-muted">4.0 + 0.0</td><td><input type="number" step="0.01" id="m1-pos-4" oninput="onModule1Input()" placeholder="9.2" class="student-input cell-input"></td><td class="calc-cell" id="m1-dx-4">—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="text-xs font-bold text-sci mb-2">📐 ผลวิเคราะห์สมการเส้นตรง (Linear Regression)</div>
+              <div class="grid grid-2" style="gap: 8px;">
+                <div class="stat-box stat-box-green"><span class="stat-label">สมการกราฟมาตรฐาน</span><span id="m1-eq" class="stat-val">รอข้อมูล...</span></div>
+                <div class="stat-box stat-box-green"><span class="stat-label">ค่า R²</span><span id="m1-r2" class="stat-val">—</span></div>
+                <div class="stat-box"><span class="stat-label">Slope (ซม./M)</span><span id="m1-slope" class="stat-val text-sm">—</span></div>
+                <div class="stat-box"><span class="stat-label">Intercept (ซม.)</span><span id="m1-intercept" class="stat-val text-sm">—</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- High-Precision Calibration Curve -->
+          <div class="col-span-7 card flex flex-col justify-between">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+              <div>
+                <div class="font-bold text-base text-sci">📈 กราฟมาตรฐานความละเอียดสูง (Calibration Curve)</div>
+                <div class="text-xs text-muted">ตารางหลักทุก 0.25 M / 0.5 ซม. และตารางย่อยละเอียดทุก 0.05 M / 0.1 ซม.</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" class="btn btn-sm btn-soft" onclick="toggleCalibrationGuides()">
+                  <span id="btn-toggle-guides-text">เส้นประอ่านค่า: เปิด</span>
+                </button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="exportCanvasPNG('stuLaserChart', 'Calibration_Curve_Module1.png')">บันทึก PNG</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2" style="background: var(--g50); border: 1px solid var(--g200); border-radius: 10px; padding: 6px 12px; font-size: 12px;">
+              <span class="font-semi text-sci">🖱️ เลื่อนเมาส์/แตะบนกราฟเพื่อไล่พิกัด</span>
+              <span id="laser-hover-readout" class="font-mono font-bold text-sci" style="background: #fff; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--g200);">
+                พิกัดเคอร์เซอร์: — M , — ซม.
+              </span>
+            </div>
+
+            <div class="chart-box">
+              <canvas id="stuLaserChart"></canvas>
+            </div>
+
+            <div class="reader-bar mt-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold" style="color: #4C1D95;">📏 ตัวช่วยอ่านกราฟ (Δx → M):</span>
+                <input type="number" step="0.01" id="m1-reader-dx" oninput="updateConcentrationReader(); scheduleDraftSave();" placeholder="ใส่ Δx (ซม.)" class="reader-input">
+                <span class="text-xs font-semi" style="color: #5B21B6;">→ อ่านค่าได้:</span>
+                <span id="m1-reader-result" class="font-mono font-bold text-sm" style="background: #fff; color: #4C1D95; padding: 3px 10px; border-radius: 8px; border: 1px solid #C4B5FD;">— M</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" class="btn btn-sm btn-amber" onclick="applyReaderToTarget('mix')">ใส่ลงสารผสม</button>
+                <button type="button" class="btn btn-sm btn-rose" onclick="applyReaderToTarget('unk')">ใส่ลงน้ำเชื่อม X</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table 2: Mixed & Unknown X -->
+        <div class="card">
+          <div class="mb-3">
+            <div class="font-bold text-base text-sci flex items-center gap-2">
+              <span class="step-badge">2</span> ตรวจสอบสารละลายผสม และ น้ำเชื่อมปริศนา (Unknown X)
+            </div>
+            <p class="text-xs text-muted mt-2">กรอก <b>ตำแหน่งจุดแสงบนสเกล (ซม.)</b> และ <b>ความเข้มข้นที่อ่านจากกราฟ (M)</b> ในช่องสีเหลือง ระบบคำนวณ Δx และ % Error อัตโนมัติ (ครูควบคุมการเปิดเผยเฉลยรายห้อง)</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="text-left" style="padding-left: 12px; min-width: 240px;">รายการทดสอบ</th>
+                  <th class="th-amber">ตำแหน่งจุดแสงบนสเกล (ซม.)</th>
+                  <th class="th-sci800">ระยะเบี่ยงเบน Δx (ซม.)</th>
+                  <th class="th-amber">ความเข้มข้นที่อ่านจากกราฟ (M)</th>
+                  <th class="th-sci800" style="min-width: 220px;">% Error / ผลการประเมิน</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-left" style="padding-left: 12px;">
+                    <div class="font-bold text-sci">1. สารละลายผสม (1.0 M + 2.0 M อย่างละ 2.0 mL)</div>
+                    <div class="text-xs text-muted">ห้อง <span id="stu-mix-room-tag" class="font-bold text-sci">—</span> <span id="stu-mix-reveal-badge"></span></div>
+                  </td>
+                  <td><input type="number" step="0.01" id="m1-mix-pos" oninput="onModule1Input()" placeholder="8.1" class="student-input cell-input"></td>
+                  <td class="calc-cell" id="m1-mix-dx">—</td>
+                  <td><input type="number" step="0.01" id="m1-mix-conc" oninput="onModule1Input()" placeholder="1.48" class="student-input cell-input"></td>
+                  <td class="calc-cell" id="m1-mix-eval"><span class="text-xs text-muted" style="font-weight: 400;">รอข้อมูลครบ</span></td>
+                </tr>
+                <tr>
+                  <td class="text-left" style="padding-left: 12px;">
+                    <div class="font-bold text-rose">2. น้ำเชื่อมปริศนา (Unknown X)</div>
+                    <div class="text-xs text-muted">ห้อง <span id="stu-room-tag" class="font-bold text-sci">—</span> <span id="stu-reveal-badge"></span></div>
+                  </td>
+                  <td><input type="number" step="0.01" id="m1-unk-pos" oninput="onModule1Input()" placeholder="7.5" class="student-input cell-input"></td>
+                  <td class="calc-cell" id="m1-unk-dx">—</td>
+                  <td><input type="number" step="0.01" id="m1-unk-conc" oninput="onModule1Input()" placeholder="1.20" class="student-input cell-input"></td>
+                  <td class="calc-cell" id="m1-unk-eval"><span class="text-xs text-muted" style="font-weight: 400;">รอข้อมูลครบ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MODULE 2 -->
+      <div id="stu-tab-2" class="hidden space-y-5">
+        <div class="grid grid-12 lg-stack">
+          <div class="col-span-6 card" style="background: var(--g50); border-color: var(--g200);">
+            <div class="text-xs font-bold text-sci mb-2">⚖️ สูตรเตรียมสารละลายซูโครส (ในน้ำกลั่น 5.0 mL)</div>
+            <div class="grid grid-4" style="gap: 8px; text-align: center;">
+              <div class="stat-box"><strong style="color: #0369A1;">0.0 m</strong><div class="text-xs text-muted">0.00 g</div></div>
+              <div class="stat-box"><strong style="color: #047857;">1.0 m</strong><div class="text-xs text-muted">1.71 g</div></div>
+              <div class="stat-box"><strong style="color: #B45309;">2.0 m</strong><div class="text-xs text-muted">3.42 g</div></div>
+              <div class="stat-box"><strong style="color: #BE123C;">3.0 m</strong><div class="text-xs text-muted">5.13 g</div></div>
+            </div>
+          </div>
+
+          <div class="col-span-6 card flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-sci">⏱️ ตัวจับเวลาในตัว (ส่งเสียงบี๊บและไฮไลต์แถวทุก 15 วินาที)</div>
+              <div class="flex items-center gap-2 mt-2">
+                <span id="sw-display" class="font-mono font-bold text-xl text-sci">00:00</span>
+                <span id="sw-sec-badge" class="badge badge-sci">0 วินาที</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="sw-start-btn" class="btn btn-sci" onclick="toggleStopwatch()">เริ่มจับเวลา</button>
+              <button type="button" class="btn btn-neutral" onclick="resetStopwatch()">รีเซ็ต</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-12 lg-stack">
+          <div class="col-span-5 card">
+            <div class="flex items-center justify-between mb-2">
+              <div class="font-bold text-base text-sci flex items-center gap-2"><span class="step-badge">1</span> อุณหภูมิ (°C) ทุก 15 วินาที</div>
+              <span class="text-xs text-muted font-bold">0–240 s</span>
+            </div>
+            <div class="table-wrap" style="max-height: 360px; overflow-y: auto;">
+              <table>
+                <thead style="position: sticky; top: 0; z-index: 5;">
+                  <tr><th>เวลา (s)</th><th style="color:#BAE6FD;">0.0 m</th><th style="color:#A7F3D0;">1.0 m</th><th style="color:#FDE68A;">2.0 m</th><th style="color:#FECDD3;">3.0 m</th></tr>
+                </thead>
+                <tbody id="m2-temp-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="col-span-7 card flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <div class="font-bold text-base text-sci">📉 กราฟการเย็นตัว (Cooling Curves)</div>
+                <div class="text-xs text-muted">เปรียบเทียบสารละลายซูโครส 0.0, 1.0, 2.0 และ 3.0 โมแลล (m)</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary" onclick="exportCanvasPNG('stuCryoChart', 'Cooling_Curves_Module2.png')">บันทึก PNG</button>
+            </div>
+            <div class="chart-box chart-box-cryo"><canvas id="stuCryoChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="font-bold text-base text-sci mb-3 flex items-center gap-2"><span class="step-badge">2</span> สรุปจุดเยือกแข็ง (Tf) เปรียบเทียบทฤษฎี ΔTf = 1.86m</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th class="text-left" style="padding-left:12px;">ความเข้มข้นซูโครส</th><th class="th-amber">Tf ที่อ่านได้ (°C)</th><th class="th-sci800">ΔTf ทดลอง (°C)</th><th>ΔTf ทฤษฎี (°C)</th><th class="th-sci800">% Error</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="text-left font-bold" style="padding-left:12px;color:#0369A1;">0.0 m (น้ำกลั่นอ้างอิง)</td><td><input type="number" step="0.1" id="m2-tf-0" oninput="onModule2SummaryInput()" placeholder="0.0" class="student-input cell-input"></td><td class="calc-cell" id="m2-dtf-0">—</td><td>0.00</td><td class="calc-cell text-xs text-muted">จุดอ้างอิง</td></tr>
+                <tr><td class="text-left font-bold" style="padding-left:12px;color:#047857;">1.0 m (1.71 g / น้ำ 5 mL)</td><td><input type="number" step="0.1" id="m2-tf-1" oninput="onModule2SummaryInput()" placeholder="-1.8" class="student-input cell-input"></td><td class="calc-cell" id="m2-dtf-1">—</td><td>1.86</td><td class="calc-cell" id="m2-err-1">—</td></tr>
+                <tr><td class="text-left font-bold" style="padding-left:12px;color:#B45309;">2.0 m (3.42 g / น้ำ 5 mL)</td><td><input type="number" step="0.1" id="m2-tf-2" oninput="onModule2SummaryInput()" placeholder="-3.6" class="student-input cell-input"></td><td class="calc-cell" id="m2-dtf-2">—</td><td>3.72</td><td class="calc-cell" id="m2-err-2">—</td></tr>
+                <tr><td class="text-left font-bold" style="padding-left:12px;color:#BE123C;">3.0 m (5.13 g / น้ำ 5 mL)</td><td><input type="number" step="0.1" id="m2-tf-3" oninput="onModule2SummaryInput()" placeholder="-5.4" class="student-input cell-input"></td><td class="calc-cell" id="m2-dtf-3">—</td><td>5.58</td><td class="calc-cell" id="m2-err-3">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: CER -->
+      <div id="stu-tab-3" class="hidden">
+        <div class="card card-left-sci space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-lg text-sci">ใบกิจกรรมฐานเหตุผลทางวิทยาศาสตร์ (CER)</div>
+            <button type="button" class="btn btn-primary" onclick="printLiveStudentForm()">🖨️ พิมพ์รายงานกลุ่ม</button>
+          </div>
+          <div style="background: var(--g50); border: 1px solid var(--g200); border-radius: 12px; padding: 14px;">
+            <div class="text-xs font-bold text-sci mb-2">คำถามกระตุ้นการให้เหตุผล</div>
+            <div class="font-bold text-base">"หากมีน้ำเชื่อมใส 2 สูตรที่ไม่ติดฉลาก เราจะมีวิธีระบุสูตรที่เข้มข้นกว่าโดยไม่ชิมได้อย่างไร และน้ำเชื่อมสูตรใดจะแข็งตัวช้ากว่าเมื่อนำไปทำไอศกรีมหรือสเลอปี้ จงอธิบายพร้อมหลักฐานจากการทดลองทั้ง 2 โมดูล"</div>
+          </div>
+          <div>
+            <label for="cer-claim" class="block text-sm font-bold text-sci mb-2"><span class="step-badge">C</span> Claim (ข้อกล่าวอ้าง)</label>
+            <textarea id="cer-claim" rows="3" class="student-input" oninput="scheduleDraftSave()" placeholder="เขียนคำตอบสรุปที่ตรงคำถาม..."></textarea>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label for="cer-evidence" class="text-sm font-bold text-sci"><span class="step-badge">E</span> Evidence (หลักฐานตัวเลขจากการทดลอง)</label>
+              <button type="button" class="btn btn-sm btn-soft" onclick="pullEvidenceFromLab()">ดึงตัวเลขผลทดลองมาช่วยอ้างอิง</button>
+            </div>
+            <textarea id="cer-evidence" rows="4" class="student-input" oninput="scheduleDraftSave()" placeholder="อ้างอิงตัวเลข Δx (ซม.) และจุดเยือกแข็ง Tf (°C) ที่วัดได้จริง..."></textarea>
+          </div>
+          <div>
+            <label for="cer-reasoning" class="block text-sm font-bold text-sci mb-2"><span class="step-badge">R</span> Reasoning (เหตุผลทางเคมี)</label>
+            <textarea id="cer-reasoning" rows="4" class="student-input" oninput="scheduleDraftSave()" placeholder="อธิบายหลักการดัชนีหักเหแสง (n) และสมบัติคอลลิเกทีฟ (ΔTf = Kf·m)..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Bottom Bar -->
+      <div class="bottom-bar">
+        <div class="container flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button type="button" class="btn btn-soft" onclick="loadStudentDemo()">โหลดตัวอย่างข้อมูล (Demo)</button>
+            <button type="button" class="btn btn-neutral" onclick="clearStudentForm()">ล้างข้อมูล</button>
+          </div>
+          <button type="button" class="btn btn-primary" style="padding: 10px 22px; font-size: 14.5px;" onclick="submitStudentLab()">บันทึกและส่งผลการทดลองให้ครู</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TEACHER DASHBOARD ==================== -->
+    <div id="view-teacher" class="hidden space-y-5">
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px;">
+        <button type="button" id="t-tab-btn-1" class="t-tab-btn active" onclick="switchTeacherTab(1)">📊 ภาพรวมและตรวจงาน</button>
+        <button type="button" id="t-tab-btn-2" class="t-tab-btn" onclick="switchTeacherTab(2)">📘 เฉลยปฏิบัติการ (ครบ 3 กิจกรรม)</button>
+        <button type="button" id="t-tab-btn-3" class="t-tab-btn" onclick="switchTeacherTab(3)">🏫 จัดการภาคเรียนและห้องเรียน</button>
+        <button type="button" id="t-tab-btn-4" class="t-tab-btn" onclick="switchTeacherTab(4)">🔑 ความปลอดภัยและรหัสผ่าน</button>
+        <button type="button" id="t-tab-btn-5" class="t-tab-btn" onclick="switchTeacherTab(5)">💾 สำรองข้อมูล & Sheets</button>
+      </div>
+
+      <!-- TEACHER TAB 1: ANALYTICS & GRADING -->
+      <div id="t-tab-1" class="space-y-5">
+        <div class="card flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="t-filter-term" class="std-input font-bold text-sci" onchange="onTeacherTermFilterChange()"></select>
+            <select id="t-filter-room" class="std-input font-bold" onchange="renderTeacherAnalytics()"></select>
+            <input type="text" id="t-search" class="std-input" oninput="renderTeacherAnalytics()" placeholder="ค้นหาเลขที่หรือชื่อนักเรียน...">
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-quick-score-toggle" class="btn btn-sm btn-soft" onclick="quickToggleScoreVisibility()">👁️ เปิด/ปิดให้ดูผลคะแนน</button>
+            <button type="button" class="btn btn-sm btn-soft" onclick="seedDemoSubmissions()">Seed Demo</button>
+            <button type="button" class="btn btn-sm btn-soft" onclick="copyTeacherTSVForSheets()" title="คัดลอกตารางเรียงเลขที่สำหรับวางใน Google Sheets (Ctrl+V)">📋 คัดลอกวาง Google Sheets (TSV)</button>
+            <button type="button" class="btn btn-sm btn-sci" onclick="syncFilteredToGoogleSheets()" title="ส่งข้อมูลเรียงเลขที่ทั้งหมดไปที่ Google Sheets Web App">📤 ส่งไป Google Sheets</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="exportTeacherCSV()">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="grid grid-4">
+          <div class="card"><div class="text-xs text-muted">ส่งงานแล้ว (รายการ)</div><div id="kpi-total" class="text-xl font-bold text-sci mt-1">0</div></div>
+          <div class="card"><div class="text-xs text-muted">เฉลี่ย %Err Unknown X</div><div id="kpi-unk-err" class="text-xl font-bold mt-1" style="color:var(--g800);">—</div></div>
+          <div class="card"><div class="text-xs text-muted">คะแนนเฉลี่ยรวม (/29)</div><div id="kpi-cer-avg" class="text-xl font-bold mt-1" style="color:#B45309;">—</div></div>
+          <div class="card"><div class="text-xs text-muted">ตรวจให้คะแนนแล้ว</div><div id="kpi-graded" class="text-xl font-bold mt-1">0 / 0</div></div>
+        </div>
+
+        <div class="card">
+          <div class="font-bold text-base text-sci mb-2">📊 กราฟเปรียบเทียบ % Error สารปริศนา และ คะแนนรวม (/29) — เรียงตามห้องและเลขที่</div>
+          <div class="chart-box chart-box-sm"><canvas id="teacherAnalyticsChart"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="font-bold text-base text-sci">📋 รายการส่งงานของนักเรียน (เรียงตามห้องเรียนและเลขที่ 1 → 40)</div>
+            <span class="badge badge-sci">เรียงเลขที่อัตโนมัติ</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ห้อง / เลขที่</th>
+                  <th class="text-left" style="padding-left:10px;">ชื่อ - นามสกุล</th>
+                  <th>R² โมดูล 1</th>
+                  <th>สารผสม (M)</th>
+                  <th>Unknown X (M)</th>
+                  <th>กราฟ+สาร (/20)</th>
+                  <th>CER (/9)</th>
+                  <th>รวม (/29)</th>
+                  <th>สถานะ</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="teacher-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEACHER TAB 2: ANSWER KEY (ALL 3 ACTIVITIES) -->
+      <div id="t-tab-2" class="hidden space-y-5">
+        <section class="card card-top-sci">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <strong class="text-base text-sci">📘 คู่มือเฉลยปฏิบัติการฉบับครู (จำลองหน้าจอนักเรียนครบทั้ง 3 กิจกรรม)</strong>
+                <span class="badge badge-warn">Teacher Answer Key Mode</span>
+              </div>
+              <div class="text-xs text-muted mt-1">แสดงค่าเฉลยมาตรฐาน ผลการสังเกต กราฟ และแนวคำตอบ CER เหมือนหน้าจอนักเรียนทุกประการ</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-ans-stack-toggle" class="btn btn-sm btn-soft" onclick="toggleAnswerKeyLayout()">
+                📑 แสดงทั้งหมด 3 กิจกรรมพร้อมกัน
+              </button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="printTeacherAnswerKey()">🖨️ พิมพ์ชุดเฉลยครู</button>
+            </div>
+          </div>
+
+          <div class="grid grid-12 sm-stack">
+            <div class="col-span-4">
+              <label for="ans-room-select" class="block text-xs font-bold text-sci mb-2">เลือกห้องเรียนเพื่อเทียบเฉลย</label>
+              <select id="ans-room-select" class="student-input" onchange="renderTeacherAnswerKey()"></select>
+            </div>
+            <div class="col-span-3">
+              <label class="block text-xs font-bold text-sci mb-2">ชุดข้อมูล</label>
+              <div class="student-input" style="background:#F0FDF4;border-color:var(--g700);color:var(--g900);">ชุดเฉลยครู (Demo Key)</div>
+            </div>
+            <div class="col-span-5">
+              <label class="block text-xs font-bold text-sci mb-2">รายวิชา & เกณฑ์มาตรฐาน</label>
+              <div class="student-input" style="background:#F0FDF4;border-color:var(--g700);color:var(--g900);">เคมี ม.4 • น้ำบริสุทธิ์ Tf° = 0.0 °C, Kf = 1.86 °C/m</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sub-tabs Navigation -->
+        <div id="ans-subtabs-nav" class="grid grid-3">
+          <button type="button" id="ans-tab-btn-1" class="tab-btn active" onclick="switchAnswerSubTab(1)">
+            <span style="font-size: 20px;">🔦</span>
+            <span><span class="tab-sub">แท็บที่ 1 • เฉลยสารละลายซูโครส</span>โมดูล 1: Micro-Laser Refractometer</span>
+          </button>
+          <button type="button" id="ans-tab-btn-2" class="tab-btn" onclick="switchAnswerSubTab(2)">
+            <span style="font-size: 20px;">❄️</span>
+            <span><span class="tab-sub">แท็บที่ 2 • เฉลยจุดเยือกแข็ง (0–240 วินาที)</span>โมดูล 2: Micro-Cryoscopy Cup</span>
+          </button>
+          <button type="button" id="ans-tab-btn-3" class="tab-btn" onclick="switchAnswerSubTab(3)">
+            <span style="font-size: 20px;">✍️</span>
+            <span><span class="tab-sub">แท็บที่ 3 • แนวคำตอบ CER & หมายเหตุครู</span>ใบกิจกรรมฐาน CER ฉบับเฉลย</span>
+          </button>
+        </div>
+
+        <!-- ANSWER TAB 1: MODULE 1 -->
+        <div id="ans-tab-1" class="space-y-5">
+          <div class="grid grid-12 lg-stack">
+            <div class="col-span-5 card flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <div class="font-bold text-base text-sci flex items-center gap-2"><span class="step-badge">1</span> เฉลยสารละลายซูโครสมาตรฐาน</div>
+                  <span class="badge badge-sci">ระยะฉากรับแสง 25.0 ซม.</span>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ความเข้มข้น</th>
+                        <th>2.0M + น้ำ</th>
+                        <th class="th-amber">จุดแสง (ซม.)</th>
+                        <th class="th-sci800">Δx (ซม.)</th>
+                        <th class="text-left" style="padding-left:8px;">หมายเหตุ / การสังเกต</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ans-m1-std-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="mt-4">
+                <div class="text-xs font-bold text-sci mb-2">📐 สรุปสมการกราฟมาตรฐาน (เฉลย)</div>
+                <div class="grid grid-2" style="gap: 8px;">
+                  <div class="stat-box stat-box-green"><span class="stat-label">สมการกราฟมาตรฐาน</span><span class="stat-val">Δx = 2.10C - 0.04</span></div>
+                  <div class="stat-box stat-box-green"><span class="stat-label">ค่าความเที่ยงตรง (R²)</span><span class="stat-val">0.9994</span></div>
+                  <div class="stat-box"><span class="stat-label">Slope (ซม./M)</span><span class="stat-val text-sm">2.10</span></div>
+                  <div class="stat-box"><span class="stat-label">Intercept (ซม.)</span><span class="stat-val text-sm">-0.04</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-span-7 card flex flex-col justify-between">
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                <div>
+                  <div class="font-bold text-base text-sci">📈 กราฟมาตรฐานฉบับเฉลย (Calibration Curve)</div>
+                  <div class="text-xs text-muted">แสดงจุดมาตรฐานทั้ง 5 จุด เส้นแนวโน้ม และเส้นประอ่านค่าสารผสมกับน้ำเชื่อมปริศนา X</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-primary" onclick="exportCanvasPNG('ansLaserChart', 'AnswerKey_Calibration_Module1.png')">บันทึก PNG เฉลย</button>
+              </div>
+              <div class="chart-box"><canvas id="ansLaserChart"></canvas></div>
+              <div class="stat-box stat-box-green mt-3 text-xs">
+                <b>💡 คำอธิบายกราฟ:</b> Slope = <b>2.10 ซม./M</b> และ R² = <b>0.9994</b> เข้าใกล้ 1.0000 แสดงว่าดัชนีหักเหแสงแปรผันตรงกับความเข้มข้นของซูโครสอย่างแม่นยำ
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="font-bold text-base text-sci mb-3 flex items-center gap-2">
+              <span class="step-badge">2</span> เฉลยตารางที่ 2: สารละลายผสม และ น้ำเชื่อมปริศนา (Unknown X) — ห้อง <span id="ans-t2-room-name">ม.4/1</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="text-left" style="padding-left: 12px; min-width: 240px;">รายการทดสอบ</th>
+                    <th>ค่าเฉลยทฤษฎี (M)</th>
+                    <th class="th-amber">ตำแหน่งจุดแสง (ซม.)</th>
+                    <th class="th-sci800">ระยะเบี่ยงเบน Δx (ซม.)</th>
+                    <th class="th-amber">ความเข้มข้นอ่านจากกราฟ (M)</th>
+                    <th class="th-sci800">% Error & ผลการประเมิน</th>
+                  </tr>
+                </thead>
+                <tbody id="ans-m1-t2-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANSWER TAB 2: MODULE 2 -->
+        <div id="ans-tab-2" class="hidden space-y-5">
+          <div class="card" style="background: var(--g50); border-color: var(--g200);">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="text-xs font-bold text-sci">⚖️ สูตรเตรียมสารละลายซูโครส (ในน้ำกลั่น 5.0 mL) — รูปแบบ Jigsaw 2 ขวด</div>
+              <span class="badge badge-sci">อุณหภูมิอ่างน้ำแข็ง–เกลือ 3:1 = -13.2 °C</span>
+            </div>
+            <div class="grid grid-4" style="gap: 8px; text-align: center;">
+              <div class="stat-box"><strong style="color: #0369A1;">0.0 m (น้ำกลั่น)</strong><div class="text-xs text-muted">0.00 g (ทุกกลุ่มทำเอง)</div></div>
+              <div class="stat-box"><strong style="color: #047857;">1.0 m (กลุ่ม 1/4/7)</strong><div class="text-xs text-muted">น้ำตาล 1.71 g</div></div>
+              <div class="stat-box"><strong style="color: #B45309;">2.0 m (กลุ่ม 2/5/8)</strong><div class="text-xs text-muted">น้ำตาล 3.42 g</div></div>
+              <div class="stat-box"><strong style="color: #BE123C;">3.0 m (กลุ่ม 3/6/9)</strong><div class="text-xs text-muted">น้ำตาล 5.13 g</div></div>
+            </div>
+          </div>
+
+          <div class="grid grid-12 lg-stack">
+            <div class="col-span-6 card">
+              <div class="flex items-center justify-between mb-2">
+                <div class="font-bold text-base text-sci flex items-center gap-2"><span class="step-badge">1</span> เฉลยบันทึกอุณหภูมิ (°C) ทุก 15 วินาที</div>
+                <span class="badge badge-ok">ไฮไลต์สีเขียว = ช่วงราบคงที่ (Plateau)</span>
+              </div>
+              <div class="table-wrap" style="max-height: 410px; overflow-y: auto;">
+                <table>
+                  <thead style="position: sticky; top: 0; z-index: 5;">
+                    <tr>
+                      <th>เวลา (s)</th>
+                      <th style="color:#BAE6FD;">0.0 m</th>
+                      <th style="color:#A7F3D0;">1.0 m</th>
+                      <th style="color:#FDE68A;">2.0 m</th>
+                      <th style="color:#FECDD3;">3.0 m</th>
+                      <th class="text-left" style="padding-left:8px;">ข้อสังเกตลักษณะสาร</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ans-m2-temp-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="col-span-6 card flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <div class="font-bold text-base text-sci">📉 กราฟการเย็นตัวฉบับเฉลย (Cooling Curves)</div>
+                  <div class="text-xs text-muted">แสดงช่วง Supercooling ที่ 75 วินาที และช่วงอุณหภูมิคงที่ (Plateau) ที่ 90–150 วินาที</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-primary" onclick="exportCanvasPNG('ansCryoChart', 'AnswerKey_Cooling_Module2.png')">บันทึก PNG เฉลย</button>
+              </div>
+              <div class="chart-box chart-box-cryo"><canvas id="ansCryoChart"></canvas></div>
+              <div class="stat-box stat-box-green mt-3 text-xs">
+                <b>📌 จุดสังเกตบนกราฟ:</b> ที่เวลา <b>75 วินาที</b> เกิดภาวะ Supercooling ชั่วครู่ จากนั้นที่ <b>90–150 วินาที</b> อุณหภูมิจะดีดกลับมาคงที่ (Plateau) ที่จุดเยือกแข็ง <b>0.0, -1.8, -3.6 และ -5.4 °C</b> ตามลำดับ
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="font-bold text-base text-sci mb-3 flex items-center gap-2"><span class="step-badge">2</span> เฉลยตารางที่ 2: สรุปจุดเยือกแข็ง (Tf) เปรียบเทียบทฤษฎี ΔTf = 1.86m</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="text-left" style="padding-left:12px;">ความเข้มข้นซูโครส</th>
+                    <th>มวลน้ำตาลในน้ำ 5.0 mL</th>
+                    <th>แหล่งข้อมูล (Jigsaw)</th>
+                    <th class="th-amber">Tf อ่านจากกราฟ (°C)</th>
+                    <th class="th-sci800">ΔTf ทดลอง (°C)</th>
+                    <th>ΔTf ทฤษฎี (°C)</th>
+                    <th class="th-sci800">% Error & ผลการประเมิน</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="text-left font-bold" style="padding-left:12px;color:#0369A1;">0.0 m (น้ำกลั่นอ้างอิง)</td>
+                    <td>0.00 g</td><td>ทำเอง (กลุ่ม 1)</td>
+                    <td><span class="ans-val-box">0.0</span></td><td class="calc-cell">0.00</td><td>0.00</td>
+                    <td class="calc-cell"><span class="badge badge-sci">อ้างอิง • จุดอ้างอิงปกติ (≈0°C)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="text-left font-bold" style="padding-left:12px;color:#047857;">1.0 m (ซูโครส)</td>
+                    <td>1.71 g</td><td>ทำเอง (กลุ่ม 1)</td>
+                    <td><span class="ans-val-box">-1.8</span></td><td class="calc-cell">1.80</td><td>1.86</td>
+                    <td class="calc-cell"><span class="badge badge-ok">Err 3.2% • ผ่านเกณฑ์ (สอดคล้องทฤษฎี)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="text-left font-bold" style="padding-left:12px;color:#B45309;">2.0 m (ซูโครส)</td>
+                    <td>3.42 g</td><td>แลกจากกลุ่ม 2</td>
+                    <td><span class="ans-val-box">-3.6</span></td><td class="calc-cell">3.60</td><td>3.72</td>
+                    <td class="calc-cell"><span class="badge badge-ok">Err 3.2% • ผ่านเกณฑ์ (สอดคล้องทฤษฎี)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="text-left font-bold" style="padding-left:12px;color:#BE123C;">3.0 m (ซูโครส)</td>
+                    <td>5.13 g</td><td>แลกจากกลุ่ม 3</td>
+                    <td><span class="ans-val-box">-5.4</span></td><td class="calc-cell">5.40</td><td>5.58</td>
+                    <td class="calc-cell"><span class="badge badge-ok">Err 3.2% • ผ่านเกณฑ์ (สอดคล้องทฤษฎี)</span></td>
+                  </tr>
+                  <tr style="background: var(--g50);">
+                    <td colspan="4" class="text-left font-bold text-sci" style="padding-left:12px;">ค่าคงที่การลดลงของจุดเยือกแข็งจากการทดลองเฉลี่ย (Kf ทดลอง = ΔTf ÷ m):</td>
+                    <td class="calc-cell font-bold">1.80 °C/m</td>
+                    <td class="font-bold">1.86 °C/m</td>
+                    <td class="calc-cell"><span class="badge badge-sci">ใกล้เคียงค่าทฤษฎี (1.86 °C/m)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANSWER TAB 3: CER -->
+        <div id="ans-tab-3" class="hidden">
+          <div class="card card-left-sci space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-bold text-lg text-sci">แนวคำตอบใบกิจกรรมฐานเหตุผลทางวิทยาศาสตร์ (CER) ฉบับครู</div>
+              <span class="badge badge-ok">เกณฑ์เต็ม 9 คะแนน (ด้านละ 3 คะแนน)</span>
+            </div>
+            <div style="background: var(--g50); border: 1px solid var(--g200); border-radius: 12px; padding: 14px;">
+              <div class="text-xs font-bold text-sci mb-2">คำถามกระตุ้นการให้เหตุผล</div>
+              <div class="font-bold text-base">"หากมีน้ำเชื่อมใส 2 สูตรที่ไม่ติดฉลาก เราจะมีวิธีระบุสูตรที่เข้มข้นกว่าโดยไม่ชิมได้อย่างไร และน้ำเชื่อมสูตรใดจะแข็งตัวช้ากว่าเมื่อนำไปทำไอศกรีมหรือสเลอปี้ จงอธิบายพร้อมหลักฐานจากการทดลองทั้ง 2 โมดูล"</div>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-sci mb-2"><span class="step-badge">C</span> Claim (ข้อกล่าวอ้าง)</div>
+              <div class="ans-text-box">เมื่อความเข้มข้นของสารละลายซูโครสเพิ่มสูงขึ้น จะหักเหแสงเลเซอร์ได้มากกว่า (Δx มากขึ้น) และมีจุดเยือกแข็ง (Tf) ลดต่ำลงจากน้ำบริสุทธิ์มากขึ้นเป็นสัดส่วนตรง ดังนั้นสูตรที่เบี่ยงเบนแสงเลเซอร์มากกว่าคือสูตรที่เข้มข้นกว่า และสูตรที่เข้มข้นกว่าจะแข็งตัวช้ากว่าเมื่อนำไปทำไอศกรีมหรือสเลอปี้</div>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-sci mb-2"><span class="step-badge">E</span> Evidence (หลักฐานตัวเลขจากการทดลองทั้ง 2 โมดูล)</div>
+              <div class="ans-text-box">• โมดูลที่ 1 (Micro-Laser Refractometer): น้ำตาลมาตรฐาน 0.0, 0.5, 1.0, 1.5 และ 2.0 M มีระยะเบี่ยงเบน Δx = 0.0, 1.0, 2.0, 3.1 และ 4.2 ซม. ตามลำดับ (Slope = 2.10 ซม./M, R² = 0.9994) ส่วนน้ำเชื่อมปริศนาเบี่ยงเบน 2.5 ซม. อ่านความเข้มข้นได้ 1.20 M
+• โมดูลที่ 2 (Micro-Cryoscopy Cup): น้ำกลั่นบริสุทธิ์ (0.0 m) มีจุดเยือกแข็ง Tf = 0.0 °C ขณะที่สารละลายซูโครส 1.0 m, 2.0 m และ 3.0 m มีจุดเยือกแข็ง Tf = -1.8 °C, -3.6 °C และ -5.4 °C ตามลำดับ (ΔTf เพิ่มขึ้นเป็น 1.80, 3.60 และ 5.40 °C สอดคล้องกับสูตร 1.86m)</div>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-sci mb-2"><span class="step-badge">R</span> Reasoning (เหตุผลทางเคมี)</div>
+              <div class="ans-text-box">1) ด้านทัศนศาสตร์: เมื่อความเข้มข้นซูโครสสูงขึ้น ความหนาแน่นของตัวละลายเพิ่มขึ้นทำให้ดัชนีหักเหแสง (n) ของสารละลายสูงขึ้น แสงเลเซอร์จึงหักเหออกจากแนวเดิมได้มากกว่าระยะ Δx จึงเพิ่มขึ้นตามความเข้มข้น
+2) ด้านสมบัติคอลลิเกทีฟ (ΔTf = Kf·m): ซูโครสเป็นตัวละลายไม่แตกตัว เมื่อละลายน้ำ โมเลกุลซูโครสจะแทรกตัวขัดขวางการจัดเรียงตัวเป็นผลึกของน้ำ ทำให้ต้องดึงพลังงานความร้อนออกมากขึ้นอุณหภูมิจึงต้องลดต่ำลงกว่า 0 °C จึงจะแข็งตัวได้</div>
+            </div>
+            <div style="background: #FFF1F2; border: 1.5px solid #FDA4AF; border-radius: 12px; padding: 14px;">
+              <div class="text-xs font-bold text-rose mb-1">👩‍🏫 ข้อสังเกตครู (แล็บจริง — Ideal vs Real Solution & Hydration)</div>
+              <div class="text-sm" style="color: #881337;">ในการทำแล็บจริง ซูโครสเข้มข้นสูง <b>2.0 m (ประมาณ -4.5 °C)</b> และ <b>3.0 m (ประมาณ -7.5 °C)</b> จะมีจุดเยือกแข็งต่ำกว่าค่าคำนวณจากสูตรอุดมคติเล็กน้อย เนื่องจากแรงดึงดูดระหว่างโมเลกุลน้ำกับหมู่ไฮดรอกซิลของซูโครส (Hydration) ทำให้จำนวนโมเลกุลน้ำอิสระลดลง สามารถใช้สอนเปรียบเทียบ <b>สารละลายอุดมคติ vs สารละลายจริง</b> ได้อย่างชัดเจน</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEACHER TAB 3: TERMS & CLASSROOMS -->
+      <div id="t-tab-3" class="hidden space-y-5">
+        <div class="card space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-bold text-base text-sci">📅 จัดการภาคเรียน (Academic Terms)</div>
+              <div class="text-xs text-muted">เพิ่ม/ลบภาคเรียน และเลือกภาคเรียนปัจจุบัน (Active Term)</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="text" id="new-term-name" class="std-input" placeholder="เช่น 1/2570" style="width: 130px;">
+              <button type="button" class="btn btn-primary" onclick="createTerm()">+ เพิ่มภาคเรียน</button>
+            </div>
+          </div>
+          <div id="terms-list-grid" class="grid grid-3"></div>
+        </div>
+
+        <div class="card space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3" style="border-bottom: 1px solid var(--slate-200); padding-bottom: 14px;">
+            <div>
+              <div class="font-bold text-base text-sci">🚪 ห้องเรียนในภาคเรียน: <span id="manage-term-title" style="text-decoration: underline;"></span></div>
+              <div class="text-xs text-muted">ตั้งค่าเฉลยสารผสม (M) เฉลยลับ Unknown X (M) และเปิด/ปิดสิทธิ์รายห้อง</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2" style="background: var(--g50); padding: 10px; border-radius: 12px; border: 1px solid var(--g200);">
+              <input type="text" id="new-room-name" class="std-input" placeholder="ชื่อห้อง เช่น ม.4/4" style="width: 120px;">
+              <input type="number" step="0.05" id="new-room-mix-key" class="std-input" value="1.50" placeholder="สารผสม (M)" style="width: 115px;" title="เฉลยสารละลายผสม (M)">
+              <input type="number" step="0.05" id="new-room-key" class="std-input" placeholder="Unknown X (M)" style="width: 130px;" title="เฉลยน้ำเชื่อมปริศนา (M)">
+              <button type="button" class="btn btn-sci" onclick="addClassroomToManagedTerm()">+ เพิ่มห้องเรียน</button>
+            </div>
+          </div>
+          <div id="classrooms-manage-grid" class="grid grid-3"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER TAB 4: SECURITY -->
+      <div id="t-tab-4" class="hidden">
+        <div class="card space-y-4" style="max-width: 480px; margin: 0 auto;">
+          <div class="font-bold text-lg text-sci">🛡️ ความปลอดภัยและรหัสผ่านครู</div>
+          <div><label class="block text-xs font-bold mb-2">รหัสผ่านเดิม</label><input type="password" id="sec-old-pin" class="std-input w-full"></div>
+          <div><label class="block text-xs font-bold mb-2">รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)</label><input type="password" id="sec-new-pin" class="std-input w-full"></div>
+          <div><label class="block text-xs font-bold mb-2">ยืนยันรหัสผ่านใหม่</label><input type="password" id="sec-confirm-pin" class="std-input w-full"></div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveNewTeacherPin()">บันทึกรหัสผ่านใหม่</button>
+            <button type="button" class="btn btn-neutral" onclick="resetTeacherPinDefault()">รีเซ็ตกลับเป็นรหัสเริ่มต้น</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEACHER TAB 5: BACKUP & GOOGLE SHEETS -->
+      <div id="t-tab-5" class="hidden space-y-5">
+        <div class="card space-y-4" style="max-width: 720px; margin: 0 auto;">
+          <div class="font-bold text-base text-sci">💾 สำรองและนำเข้าข้อมูลทั้งหมด (JSON)</div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" class="btn btn-primary" onclick="exportAllJSON()">สำรองข้อมูล (Export JSON)</button>
+            <label class="btn btn-neutral" style="cursor:pointer;">นำเข้าข้อมูล (Import JSON)<input type="file" accept=".json" onchange="importAllJSON(event)" class="hidden"></label>
+          </div>
+        </div>
+        <div class="card space-y-4" style="max-width: 720px; margin: 0 auto;">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-base text-sci">📊 ดึงข้อมูลออกไป Google Sheets (เรียงตามห้องและเลขที่)</div>
+              <div class="text-xs text-muted">เชื่อมต่อ Web App URL เพื่อส่งข้อมูลอัตโนมัติ หรือคัดลอกตารางวางใน Google Sheets ได้ทันที</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-soft" onclick="copyAppsScriptCode()">คัดลอกโค้ด Apps Script</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input type="url" id="gsheet-url-input" class="std-input" style="flex:1;min-width:240px;" placeholder="https://script.google.com/macros/s/.../exec">
+            <button type="button" class="btn btn-primary" onclick="saveGoogleSheetUrl()">บันทึกลิงก์</button>
+          </div>
+          <div class="flex flex-wrap gap-2" style="background: var(--g50); padding: 12px; border-radius: 12px; border: 1px solid var(--g200);">
+            <button type="button" class="btn btn-sci" onclick="syncFilteredToGoogleSheets()">📤 ส่งข้อมูลทั้งหมดไป Google Sheets (เรียงเลขที่)</button>
+            <button type="button" class="btn btn-soft" onclick="copyTeacherTSVForSheets()">📋 คัดลอกตารางวางใน Google Sheets (Ctrl+V)</button>
+          </div>
+          <pre class="code-box" id="apps-script-code">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var d = JSON.parse(e.postData.contents);
+  var headers = ["เวลาส่ง","รหัสอ้างอิง","ภาคเรียน","ห้องเรียน","เลขที่","ชื่อ-นามสกุล","R2 โมดูล1","สารผสม(M)","เฉลยสารผสม(M)","%Err สารผสม","Unknown X(M)","เฉลย Unknown(M)","%Err Unknown","Tf 3.0m(°C)","%Err จุดเยือกแข็ง","กราฟ1(/5)","กราฟ2(/5)","สารผสม(/5)","น้ำเชื่อมX(/5)","CER(/9)","รวมสุทธิ(/29)","คอมเมนต์ครู","Claim","Evidence","Reasoning"];
+  if (d.action === "bulkSync" && Array.isArray(d.rows)) {
+    sheet.clearContents();
+    sheet.appendRow(headers);
+    d.rows.forEach(function(r) { sheet.appendRow(r); });
+    return ContentService.createTextOutput(JSON.stringify({status:"ok", count:d.rows.length})).setMimeType(ContentService.MimeType.JSON);
+  }
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(headers);
+  }
+  var g = d.grading || {};
+  sheet.appendRow([new Date(d.submittedAt).toLocaleString("th-TH"), d.refCode, d.termName, d.classroom, d.groupNo, d.members, d.module1.r2, d.module1.mixConc, d.module1.mixKey || "", d.module1.mixError, d.module1.unkConc, d.module1.unkKey || "", d.module1.unkError, d.module2.tfExp[3], d.module2.avgCryoError, g.g1 || "", g.g2 || "", g.mixScore || "", g.unkScore || "", g.total || "", g.grandTotal || "", g.feedback || "", d.cer.claim, d.cer.evidence, d.cer.reasoning]);
+  var lastRow = sheet.getLastRow();
+  if (lastRow > 2) {
+    sheet.getRange(2, 1, lastRow - 1, headers.length).sort([{column: 4, ascending: true}, {column: 5, ascending: true}]);
+  }
+  return ContentService.createTextOutput(JSON.stringify({status:"ok"})).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Teacher PIN Modal (NO PASSWORD HINT) -->
+  <div id="pin-modal" class="modal-backdrop hidden">
+    <div class="modal-card space-y-4">
+      <div class="font-bold text-lg text-sci text-center">🛡️ เข้าสู่ระบบหลังบ้านครู</div>
+      <input type="password" id="pin-input" class="std-input w-full text-center font-bold text-lg" style="letter-spacing:4px;" placeholder="กรอกรหัสผ่าน" onkeydown="if(event.key==='Enter') verifyTeacherPin()">
+      <div id="pin-error-msg" class="text-xs text-rose text-center font-bold hidden">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</div>
+      <div class="grid grid-2" style="gap:10px;">
+        <button type="button" class="btn btn-neutral" onclick="closePinModal()">ยกเลิก</button>
+        <button type="button" class="btn btn-primary" onclick="verifyTeacherPin()">เข้าสู่ระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submission Receipt Modal -->
+  <div id="submit-modal" class="modal-backdrop hidden">
+    <div class="modal-card text-center space-y-4">
+      <div style="font-size:38px;">✅</div>
+      <div>
+        <div class="font-bold text-lg text-sci">บันทึกและส่งผลการทดลองสำเร็จ</div>
+        <div id="modal-receipt-meta" class="text-sm text-muted mt-2"></div>
+      </div>
+      <div style="background:var(--g50);border:1px solid var(--g200);border-radius:12px;padding:12px;text-align:left;font-size:12.5px;" class="space-y-3">
+        <div class="flex justify-between"><span class="text-muted">รหัสอ้างอิง:</span><strong id="modal-receipt-code" class="font-mono text-sci"></strong></div>
+        <div class="flex justify-between"><span class="text-muted">เวลาที่ส่ง:</span><strong id="modal-receipt-time"></strong></div>
+        <div class="flex justify-between"><span class="text-muted">การจัดเก็บ:</span><strong id="modal-receipt-storage" class="text-sci"></strong></div>
+      </div>
+      <button type="button" class="btn btn-primary w-full" onclick="closeSubmitModal()">ตกลง</button>
+    </div>
+  </div>
+
+  <!-- Student Score Modal -->
+  <div id="student-score-modal" class="modal-backdrop hidden">
+    <div class="modal-card space-y-4" style="max-width:540px; max-height: 90vh; overflow-y: auto;">
+      <div class="flex items-center justify-between">
+        <div class="font-bold text-base text-sci">🔍 ตรวจสถานะส่งงาน เฉลย และผลคะแนน</div>
+        <button type="button" class="btn btn-sm btn-neutral" onclick="closeStudentScoreModal()">✕</button>
+      </div>
+      <div class="grid grid-2" style="gap:10px;">
+        <div><label class="block text-xs font-bold mb-2">ห้องเรียน</label><select id="score-check-room" class="std-input w-full font-bold" onchange="renderStudentScoreResult()"></select></div>
+        <div><label class="block text-xs font-bold mb-2">เลขที่ (1–40)</label><select id="score-check-group" class="std-input w-full font-bold" onchange="renderStudentScoreResult()"></select></div>
+      </div>
+      <div id="student-score-content"></div>
+      <button type="button" class="btn btn-primary w-full" onclick="closeStudentScoreModal()">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+
+  <!-- Room Link Modal -->
+  <div id="qr-modal" class="modal-backdrop hidden">
+    <div class="modal-card text-center space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="badge badge-sci">🔗 ลิงก์ประจำห้องเรียน</span>
+        <button type="button" class="btn btn-sm btn-neutral" onclick="closeQrModal()">✕</button>
+      </div>
+      <div><div id="qr-room-title" class="font-bold text-lg text-sci"></div><div id="qr-term-subtitle" class="text-xs text-muted"></div></div>
+      <div id="qr-url-text" class="font-mono text-xs text-muted" style="background:var(--slate-50);padding:10px;border-radius:10px;border:1px solid var(--slate-200);word-break:break-all;"></div>
+      <button type="button" class="btn btn-primary w-full" onclick="copyQrUrl()">คัดลอกลิงก์ห้องเรียน</button>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-card space-y-4">
+      <div id="confirm-modal-title" class="font-bold text-base text-rose">ยืนยันการดำเนินการ</div>
+      <div id="confirm-modal-desc" class="text-sm text-muted"></div>
+      <div class="flex justify-end gap-2">
+        <button type="button" class="btn btn-neutral" onclick="closeConfirmModal()">ยกเลิก</button>
+        <button type="button" id="confirm-modal-ok" class="btn btn-rose">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Grading Modal (29 Points Total) -->
+  <div id="grade-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-head">
+        <div>
+          <div id="grade-modal-title" class="font-bold text-base">ตรวจงาน</div>
+          <div id="grade-modal-subtitle" class="text-xs" style="color:var(--g200);"></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="btn btn-sm btn-ghost-white" onclick="printGradedSubmission()">🖨️ พิมพ์รายงาน</button>
+          <button type="button" class="btn btn-sm btn-ghost-white" onclick="closeGradeModal()">✕</button>
+        </div>
+      </div>
+      <div class="modal-body space-y-4">
+        <div id="grade-metrics-row" class="grid grid-4"></div>
+
+        <div class="grid grid-2 sm-stack">
+          <div class="card"><div class="font-bold text-sm text-sci mb-2">โมดูล 1: Calibration Curve</div><div class="chart-box chart-box-sm"><canvas id="modalLaserChart"></canvas></div></div>
+          <div class="card"><div class="font-bold text-sm text-sci mb-2">โมดูล 2: Cooling Curves</div><div class="chart-box chart-box-sm"><canvas id="modalCryoChart"></canvas></div></div>
+        </div>
+
+        <div class="grid grid-12 lg-stack">
+          <div class="col-span-6 card space-y-3">
+            <div class="font-bold text-sm text-sci">📝 คำตอบใบกิจกรรม CER</div>
+            <div class="stat-box"><span class="stat-label font-bold text-sci">Claim:</span><div id="modal-cer-claim" class="text-sm" style="white-space:pre-wrap;"></div></div>
+            <div class="stat-box"><span class="stat-label font-bold text-sci">Evidence:</span><div id="modal-cer-evidence" class="text-sm" style="white-space:pre-wrap;"></div></div>
+            <div class="stat-box"><span class="stat-label font-bold text-sci">Reasoning:</span><div id="modal-cer-reasoning" class="text-sm" style="white-space:pre-wrap;"></div></div>
+          </div>
+
+          <div class="col-span-6 card space-y-3" style="border:2px solid var(--g700);">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-bold text-base text-sci">🏆 ประเมินและให้คะแนน (รวม 29 คะแนน)</div>
+              <span class="badge badge-sci" style="font-size: 13px; padding: 4px 12px;">รวมสุทธิ <span id="grand-total-score">0</span> / 29</span>
+            </div>
+
+            <div style="background: var(--g50); border: 1px solid var(--g200); border-radius: 12px; padding: 12px;" class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-sci">ส่วนที่ 1: คะแนนกราฟและการวิเคราะห์สาร (<span id="lab-part-score">0</span> / 20)</span>
+                <button type="button" class="btn btn-sm btn-soft" onclick="autoSuggestLabScores()">✨ คำนวณคะแนนแนะนำ</button>
+              </div>
+
+              <div class="score-row-box">
+                <div>
+                  <div class="text-xs font-bold text-sci">1. กราฟที่ 1: Calibration Curve (เต็ม 5)</div>
+                  <div id="hint-g1" class="text-xs text-muted">R² = —</div>
+                </div>
+                <input type="number" step="0.5" min="0" max="5" id="score-g1" oninput="updateAllScoreSums()" class="score-num-input" placeholder="0-5">
+              </div>
+
+              <div class="score-row-box">
+                <div>
+                  <div class="text-xs font-bold text-sci">2. กราฟที่ 2: Cooling Curves (เต็ม 5)</div>
+                  <div id="hint-g2" class="text-xs text-muted">ข้อมูลอุณหภูมิ —</div>
+                </div>
+                <input type="number" step="0.5" min="0" max="5" id="score-g2" oninput="updateAllScoreSums()" class="score-num-input" placeholder="0-5">
+              </div>
+
+              <div class="score-row-box">
+                <div>
+                  <div class="text-xs font-bold" style="color: #B45309;">3. สารละลายผสม (เต็ม 5)</div>
+                  <div id="hint-mix" class="text-xs text-muted">อ่านได้ — M</div>
+                </div>
+                <input type="number" step="0.5" min="0" max="5" id="score-mix" oninput="updateAllScoreSums()" class="score-num-input" placeholder="0-5">
+              </div>
+
+              <div class="score-row-box">
+                <div>
+                  <div class="text-xs font-bold text-rose">4. น้ำเชื่อมปริศนา Unknown X (เต็ม 5)</div>
+                  <div id="hint-unk" class="text-xs text-muted">อ่านได้ — M</div>
+                </div>
+                <input type="number" step="0.5" min="0" max="5" id="score-unk" oninput="updateAllScoreSums()" class="score-num-input" placeholder="0-5">
+              </div>
+            </div>
+
+            <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px; padding: 12px;" class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-sci">ส่วนที่ 2: รูบริกส์ใบกิจกรรม CER (<span id="rubric-total-score">0</span> / 9)</span>
+              </div>
+              <div class="grid grid-3" style="gap: 8px;">
+                <div>
+                  <div class="text-xs font-bold mb-1">Claim (1–3)</div>
+                  <div class="flex gap-1 text-xs">
+                    <label class="stat-box" style="padding:5px 7px;flex:1;text-align:center;"><input type="radio" name="rubric-c" value="1" onchange="updateAllScoreSums()"> 1</label>
+                    <label class="stat-box" style="padding:5px 7px;flex:1;text-align:center;"><input type="radio" name="rubric-c" value="2" onchange="updateAllScoreSums()"> 2</label>
+                    <label class="stat-box" style="padding:5px 7px;flex:1;text-align:center;"><input type="radio" name="rubric-c" value="3" onchange="updateAllScoreSums()"> 3</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-xs font-bold mb-1">Evidence (1–3)</div>
+                  <div class="flex gap-1 text-xs">
+                    <label class="stat-box" style="padding:5px 7px;flex:1;text-align:center;"><input type="radio" name="rubric-e" value="1" onchange="updateAllScoreSums()"> 1</label>
+                    <label class="stat-box" style="padding:5px 7px;flex:1;text-align:center;"><input type="radio" name="rubric-e" value="2" onchange="updateAllScoreSums()"> 2</label>
+                    <label class="stat-box" style="padding:5px 7px;flex:1;text-align:center;"><input type="radio" name="rubric-e" value="3" onchange="updateAllScoreSums()"> 3</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-xs font-bold mb-1">Reasoning (1–3)</div>
+                  <div class="flex gap-1 text-xs">
+                    <label class="stat-box" style="padding:5px 7px;flex:1;text-align:center;"><input type="radio" name="rubric-r" value="1" onchange="updateAllScoreSums()"> 1</label>
+                    <label class="stat-box" style="padding:5px 7px;flex:1;text-align:center;"><input type="radio" name="rubric-r" value="2" onchange="updateAllScoreSums()"> 2</label>
+                    <label class="stat-box" style="padding:5px 7px;flex:1;text-align:center;"><input type="radio" name="rubric-r" value="3" onchange="updateAllScoreSums()"> 3</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="rubric-feedback" class="block text-xs font-bold mb-1">💬 คอมเมนต์ / ข้อเสนอแนะจากครู</label>
+              <textarea id="rubric-feedback" rows="2" class="std-input w-full" placeholder="เขียนคำชมหรือข้อเสนอแนะให้นักเรียน..."></textarea>
+            </div>
+            <button type="button" class="btn btn-primary w-full" onclick="saveGrade()">บันทึกคะแนนทั้งหมด</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DEFAULT_PIN = '128346';
+      const KEY_CFG = 'gmsl_v9_cfg';
+      const KEY_SUBS = 'gmsl_v9_subs';
+      const KEY_DRAFT = 'gmsl_v9_draft';
+      const STD_CONCS = [0.0, 0.5, 1.0, 1.5, 2.0];
+      const TIME_POINTS = Array.from({ length: 17 }, (_, i) => i * 15);
+      const CRYO_CONCS = [0.0, 1.0, 2.0, 3.0];
+
+      const DEFAULT_CONFIG = {
+        activeTermId: 'term_2_2569',
+        teacherPin: DEFAULT_PIN,
+        googleSheetUrl: '',
+        terms: [{
+          id: 'term_2_2569',
+          name: '2/2569',
+          classrooms: [
+            { id: 'r_41', name: 'ม.4/1', mixKey: 1.50, revealMixKey: false, unknownKey: 1.20, isOpen: true, revealKey: false, allowViewScore: false },
+            { id: 'r_42', name: 'ม.4/2', mixKey: 1.50, revealMixKey: false, unknownKey: 1.40, isOpen: true, revealKey: false, allowViewScore: false },
+            { id: 'r_43', name: 'ม.4/3', mixKey: 1.50, revealMixKey: false, unknownKey: 0.90, isOpen: true, revealKey: false, allowViewScore: false }
+          ]
+        }]
+      };
+
+      let hubConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      let allSubmissions = [];
+      let currentMode = 'student';
+      let isTeacherUnlocked = false;
+      let managedTermId = 'term_2_2569';
+      let currentGradingId = null;
+      let currentQrUrl = '';
+      let confirmCallback = null;
+
+      let showCalibrationGuides = true;
+      let latestRegression = null;
+      let latestReaderPoint = null;
+      let stuHoverCoord = null;
+
+      let stuLaserState = { pts: [], trend: [], mixPt: [], unkPt: [], maxY: 5.0 };
+      let stuCryoState = { m0: [], m1: [], m2: [], m3: [] };
+      let modalLaserState = { pts: [], trend: [], mixPt: [], unkPt: [], maxY: 5.0 };
+      let modalCryoState = { m0: [], m1: [], m2: [], m3: [] };
+
+      let ansLaserState = { pts: [], trend: [], mixPt: [], unkPt: [], maxY: 5.0 };
+      const ansCryoState = {
+        m0: [24.0, 15.2, 8.5, 3.6, 0.6, -0.4, 0.0, 0.0, 0.0, 0.0, 0.0, -0.1, -0.2, -0.5, -1.0, -1.5, -2.0],
+        m1: [24.0, 14.8, 7.9, 2.7, -0.7, -2.3, -1.8, -1.8, -1.8, -1.8, -1.8, -1.9, -2.1, -2.5, -3.0, -3.5, -4.0],
+        m2: [24.0, 14.3, 7.1, 1.6, -2.1, -4.1, -3.6, -3.6, -3.6, -3.6, -3.6, -3.7, -3.9, -4.3, -4.8, -5.3, -5.8],
+        m3: [24.0, 13.8, 6.4, 0.9, -3.3, -6.0, -5.4, -5.4, -5.4, -5.4, -5.4, -5.5, -5.8, -6.2, -6.7, -7.2, -7.8]
+      };
+      const ANS_CRYO_OBS = [
+        'สารละลายใส อุณหภูมิห้อง', 'เริ่มเย็นลงอย่างรวดเร็ว', 'เย็นจัด ยังไม่มีผลึก', 'เริ่มเห็นไอเย็นรอบขวด',
+        'ใกล้จุดเยือกแข็ง', 'เกิด Supercooling ชั่วครู่', 'เริ่มเกิดเกล็ดน้ำแข็ง (คงที่)', 'ผลึกน้ำแข็งชัดเจน (คงที่)',
+        'อุณหภูมิคงที่ (Plateau)', 'อุณหภูมิคงที่ (Plateau)', 'อุณหภูมิคงที่ (Plateau)', 'เริ่มแข็งตัวเกือบหมด',
+        'แข็งตัวเป็นก้อน', 'อุณหภูมิลดต่ำลงต่อ', 'แข็งสนิท', 'แข็งสนิท', 'สิ้นสุดการบันทึก 240 วิ'
+      ];
+      let ansStackAll = false;
+      let ansActiveSubTab = 1;
+      let teacherBarState = { labels: [], errData: [], scoreData: [] };
+      let swInterval = null;
+      let swSeconds = 0;
+      let swRunning = false;
+
+      // ==================== SAFE STORAGE & SORTING ====================
+      function readLS(k, fb) {
+        try {
+          const r = localStorage.getItem(k);
+          return r ? JSON.parse(r) : fb;
+        } catch (e) {
+          return fb;
+        }
+      }
+      function writeLS(k, v) {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+      }
+
+      function sortSubmissionsByNumber(list) {
+        return [...list].sort((a, b) => {
+          const roomCmp = String(a.classroom || '').localeCompare(String(b.classroom || ''), 'th');
+          if (roomCmp !== 0) return roomCmp;
+          const numDiff = (Number(a.groupNo) || 0) - (Number(b.groupNo) || 0);
+          if (numDiff !== 0) return numDiff;
+          return (a.submittedAt || 0) - (b.submittedAt || 0);
+        });
+      }
+
+      function normalizeClassroom(r) {
+        return {
+          id: r.id || ('r_' + Date.now() + Math.random().toString(16).slice(2, 6)),
+          name: r.name || 'ม.4/1',
+          mixKey: (typeof r.mixKey === 'number' && r.mixKey > 0) ? r.mixKey : 1.50,
+          revealMixKey: Boolean(r.revealMixKey),
+          unknownKey: (typeof r.unknownKey === 'number' && r.unknownKey > 0) ? r.unknownKey : 1.20,
+          isOpen: r.isOpen !== undefined ? Boolean(r.isOpen) : true,
+          revealKey: Boolean(r.revealKey),
+          allowViewScore: Boolean(r.allowViewScore !== undefined ? r.allowViewScore : r.revealScores)
+        };
+      }
+
+      function loadLocalState() {
+        const cfg = readLS(KEY_CFG, null);
+        if (cfg && Array.isArray(cfg.terms) && cfg.terms.length) {
+          cfg.terms.forEach(t => { t.classrooms = (t.classrooms || []).map(normalizeClassroom); });
+          hubConfig = cfg;
+          if (!hubConfig.teacherPin) hubConfig.teacherPin = DEFAULT_PIN;
+        }
+        const subs = readLS(KEY_SUBS, []);
+        if (Array.isArray(subs)) {
+          allSubmissions = sortSubmissionsByNumber(subs);
+        }
+        managedTermId = hubConfig.activeTermId || hubConfig.terms[0].id;
+      }
+
+      function persistLocalState() {
+        allSubmissions = sortSubmissionsByNumber(allSubmissions);
+        writeLS(KEY_CFG, hubConfig);
+        writeLS(KEY_SUBS, allSubmissions);
+      }
+
+      let _draftTimer = null;
+      function scheduleDraftSave() {
+        const ind = document.getElementById('draft-save-indicator');
+        if (ind) ind.textContent = '⏳ กำลังบันทึกร่าง...';
+        clearTimeout(_draftTimer);
+        _draftTimer = setTimeout(() => {
+          writeLS(KEY_DRAFT, {
+            room: document.getElementById('stu-room')?.value || '',
+            group: document.getElementById('stu-group')?.value || '',
+            members: document.getElementById('stu-members')?.value || '',
+            m1Pos: STD_CONCS.map((_, i) => document.getElementById(`m1-pos-${i}`)?.value || ''),
+            mixPos: document.getElementById('m1-mix-pos')?.value || '',
+            mixConc: document.getElementById('m1-mix-conc')?.value || '',
+            unkPos: document.getElementById('m1-unk-pos')?.value || '',
+            unkConc: document.getElementById('m1-unk-conc')?.value || '',
+            readerDx: document.getElementById('m1-reader-dx')?.value || '',
+            m2Temps: [0, 1, 2, 3].map(c => TIME_POINTS.map((_, r) => document.getElementById(`m2-t-${c}-${r}`)?.value || '')),
+            m2Tf: [0, 1, 2, 3].map(i => document.getElementById(`m2-tf-${i}`)?.value || ''),
+            cerClaim: document.getElementById('cer-claim')?.value || '',
+            cerEvidence: document.getElementById('cer-evidence')?.value || '',
+            cerReasoning: document.getElementById('cer-reasoning')?.value || ''
+          });
+          if (ind) ind.textContent = '💾 บันทึกร่างอัตโนมัติ';
+        }, 350);
+      }
+
+      function restoreStudentDraft() {
+        const d = readLS(KEY_DRAFT, null);
+        if (!d) return;
+        const roomSel = document.getElementById('stu-room');
+        if (d.room && roomSel && [...roomSel.options].some(o => o.value === d.room)) roomSel.value = d.room;
+        if (d.group && document.getElementById('stu-group')) document.getElementById('stu-group').value = d.group;
+        if (d.members && document.getElementById('stu-members')) document.getElementById('stu-members').value = d.members;
+        if (Array.isArray(d.m1Pos)) {
+          d.m1Pos.forEach((v, i) => {
+            const el = document.getElementById(`m1-pos-${i}`);
+            if (el && v !== '') el.value = v;
+          });
+        }
+        const map = { mixPos: 'm1-mix-pos', mixConc: 'm1-mix-conc', unkPos: 'm1-unk-pos', unkConc: 'm1-unk-conc', readerDx: 'm1-reader-dx' };
+        Object.keys(map).forEach(k => {
+          const el = document.getElementById(map[k]);
+          if (el && d[k] !== undefined && d[k] !== '') el.value = d[k];
+        });
+        if (Array.isArray(d.m2Temps)) {
+          for (let c = 0; c < 4; c++) {
+            if (Array.isArray(d.m2Temps[c])) {
+              TIME_POINTS.forEach((_, r) => {
+                const el = document.getElementById(`m2-t-${c}-${r}`);
+                if (el && d.m2Temps[c][r] !== '') el.value = d.m2Temps[c][r];
+              });
+            }
+          }
+        }
+        if (Array.isArray(d.m2Tf)) {
+          d.m2Tf.forEach((v, i) => {
+            const el = document.getElementById(`m2-tf-${i}`);
+            if (el && v !== '') el.value = v;
+          });
+        }
+        if (d.cerClaim && document.getElementById('cer-claim')) document.getElementById('cer-claim').value = d.cerClaim;
+        if (d.cerEvidence && document.getElementById('cer-evidence')) document.getElementById('cer-evidence').value = d.cerEvidence;
+        if (d.cerReasoning && document.getElementById('cer-reasoning')) document.getElementById('cer-reasoning').value = d.cerReasoning;
+      }
+
+      // ==================== UI HELPERS ====================
+      function showToast(msg, type = 'success') {
+        const box = document.getElementById('toast-box');
+        if (!box) return;
+        box.textContent = msg;
+        box.className = 'toast' + (type === 'error' ? ' error' : type === 'warning' ? ' warning' : '');
+        clearTimeout(window._toastT);
+        window._toastT = setTimeout(() => box.classList.add('hidden'), 3200);
+      }
+
+      function openConfirmModal(t, d, cb) {
+        document.getElementById('confirm-modal-title').textContent = t;
+        document.getElementById('confirm-modal-desc').textContent = d;
+        confirmCallback = cb;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      }
+
+      function closeConfirmModal() {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        confirmCallback = null;
+      }
+
+      function copyText(txt) {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function getActiveTerm() {
+        return hubConfig.terms.find(t => t.id === hubConfig.activeTermId) || hubConfig.terms[0];
+      }
+      function getTermById(id) {
+        return hubConfig.terms.find(t => t.id === id) || getActiveTerm();
+      }
+      function getRoomObj(tid, rid) {
+        const t = getTermById(tid);
+        return t ? t.classrooms.find(r => r.id === rid || r.name === rid) : null;
+      }
+      function saveHubConfig() {
+        persistLocalState();
+        refreshAllUI();
+      }
+
+      function refreshAllUI() {
+        const at = getActiveTerm();
+        if (at && document.getElementById('header-active-term')) {
+          document.getElementById('header-active-term').textContent = at.name;
+        }
+        renderStudentRoomSelect();
+        renderTeacherTermFilter();
+        renderTeacherAnalytics();
+        renderTermsManager();
+        populateAnswerRoomSelect();
+        const gs = document.getElementById('gsheet-url-input');
+        if (gs && document.activeElement !== gs) gs.value = hubConfig.googleSheetUrl || '';
+      }
+
+      // ==================== MODE & TABS ====================
+      function handleModeToggleClick() {
+        if (currentMode === 'teacher') {
+          currentMode = 'student';
+          document.getElementById('view-student').classList.remove('hidden');
+          document.getElementById('view-teacher').classList.add('hidden');
+          document.getElementById('btn-toggle-mode-text').textContent = '🛡️ ระบบหลังบ้านครู';
+          drawAllVisibleCharts();
+        } else if (isTeacherUnlocked) {
+          enterTeacherMode();
+        } else {
+          document.getElementById('pin-input').value = '';
+          document.getElementById('pin-error-msg').classList.add('hidden');
+          document.getElementById('pin-modal').classList.remove('hidden');
+          setTimeout(() => document.getElementById('pin-input').focus(), 40);
+        }
+      }
+
+      function closePinModal() {
+        document.getElementById('pin-modal').classList.add('hidden');
+      }
+
+      function verifyTeacherPin() {
+        const val = document.getElementById('pin-input').value.trim();
+        if (val === String(hubConfig.teacherPin || DEFAULT_PIN)) {
+          isTeacherUnlocked = true;
+          closePinModal();
+          enterTeacherMode();
+          showToast('เข้าสู่ระบบหลังบ้านครูสำเร็จ');
+        } else {
+          document.getElementById('pin-error-msg').classList.remove('hidden');
+        }
+      }
+
+      function enterTeacherMode() {
+        currentMode = 'teacher';
+        document.getElementById('view-student').classList.add('hidden');
+        document.getElementById('view-teacher').classList.remove('hidden');
+        document.getElementById('btn-toggle-mode-text').textContent = '← กลับหน้าโหมดนักเรียน';
+        refreshAllUI();
+        drawAllVisibleCharts();
+      }
+
+      function switchStudentTab(n) {
+        [1, 2, 3].forEach(i => {
+          document.getElementById(`stu-tab-${i}`).classList.toggle('hidden', i !== n);
+          document.getElementById(`tab-btn-${i}`).classList.toggle('active', i === n);
+        });
+        drawAllVisibleCharts();
+      }
+
+      function switchTeacherTab(n) {
+        [1, 2, 3, 4, 5].forEach(i => {
+          document.getElementById(`t-tab-${i}`).classList.toggle('hidden', i !== n);
+          document.getElementById(`t-tab-btn-${i}`).classList.toggle('active', i === n);
+        });
+        if (n === 2) renderTeacherAnswerKey();
+        drawAllVisibleCharts();
+      }
+
+      function clearFieldError(id) {
+        document.getElementById(id)?.classList.remove('input-error');
+      }
+
+      // ==================== NATIVE HTML5 CANVAS 2D CHARTS ====================
+      function prepCanvas(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas || !canvas.parentElement) return null;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = Math.max(280, Math.floor(rect.width || 560));
+        const h = Math.max(200, Math.floor(rect.height || 340));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawAxisPill(ctx, text, x, y, bg) {
+        ctx.save();
+        ctx.font = 'bold 11px sans-serif';
+        const tw = ctx.measureText(text).width + 12;
+        const th = 18;
+        ctx.fillStyle = bg;
+        ctx.fillRect(x - tw / 2, y - th / 2, tw, th);
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, x, y);
+        ctx.restore();
+      }
+
+      function drawLaserChart(canvasId, state, isStudent) {
+        const p = prepCanvas(canvasId);
+        if (!p) return;
+        const { ctx, w, h } = p;
+        const pad = { left: 54, right: 18, top: 18, bottom: 42 };
+        const plotW = w - pad.left - pad.right;
+        const plotH = h - pad.top - pad.bottom;
+        const xMin = 0, xMax = 2.2, yMin = 0, yMax = state.maxY || 5.0;
+        const xPx = v => pad.left + ((v - xMin) / (xMax - xMin)) * plotW;
+        const yPx = v => pad.top + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
+        if (isStudent) window._stuLaserBox = { pad, plotW, plotH, xMin, xMax, yMin, yMax };
+
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(pad.left, pad.top, plotW, plotH);
+        ctx.clip();
+
+        ctx.strokeStyle = 'rgba(148,163,184,0.28)';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        for (let i = 1; i <= 44; i++) {
+          const x = xPx(i * 0.05);
+          ctx.moveTo(x, pad.top);
+          ctx.lineTo(x, pad.top + plotH);
+        }
+        const yMinSteps = Math.round(yMax / 0.1);
+        for (let j = 1; j <= yMinSteps; j++) {
+          const y = yPx(j * 0.1);
+          ctx.moveTo(pad.left, y);
+          ctx.lineTo(pad.left + plotW, y);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(27,67,50,0.22)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        for (let i = 1; i <= 8; i++) {
+          const x = xPx(i * 0.25);
+          ctx.moveTo(x, pad.top);
+          ctx.lineTo(x, pad.top + plotH);
+        }
+        const yMajSteps = Math.round(yMax / 0.5);
+        for (let j = 1; j <= yMajSteps; j++) {
+          const y = yPx(j * 0.5);
+          ctx.moveTo(pad.left, y);
+          ctx.lineTo(pad.left + plotW, y);
+        }
+        ctx.stroke();
+
+        if (state.trend && state.trend.length === 2) {
+          ctx.save();
+          ctx.strokeStyle = '#2D6A4F';
+          ctx.lineWidth = 2.2;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.moveTo(xPx(state.trend[0].x), yPx(state.trend[0].y));
+          ctx.lineTo(xPx(state.trend[1].x), yPx(state.trend[1].y));
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        (state.pts || []).forEach(pt => {
+          ctx.fillStyle = '#1B4332';
+          ctx.beginPath();
+          ctx.arc(xPx(pt.x), yPx(pt.y), 5.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#fff';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        });
+
+        const guides = isStudent ? showCalibrationGuides : true;
+        const usedBoxes = [];
+        const drawSample = (pt, title, color, dark, side) => {
+          if (!pt || pt.x == null || pt.y == null) return;
+          const px = xPx(pt.x), py = yPx(pt.y);
+          if (guides) {
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.6;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(pad.left, py);
+            ctx.lineTo(px, py);
+            ctx.lineTo(px, pad.top + plotH);
+            ctx.stroke();
+            ctx.restore();
+            drawAxisPill(ctx, `${Number(pt.x).toFixed(2)} M`, px, pad.top + plotH - 10, dark);
+            drawAxisPill(ctx, `${Number(pt.y).toFixed(2)}`, pad.left + 20, py, dark);
+          }
+          ctx.save();
+          ctx.fillStyle = color;
+          ctx.strokeStyle = dark;
+          ctx.lineWidth = 2;
+          if (side === 'left') {
+            ctx.beginPath();
+            ctx.moveTo(px, py - 8);
+            ctx.lineTo(px + 8, py);
+            ctx.lineTo(px, py + 8);
+            ctx.lineTo(px - 8, py);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(px, py, 7.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          const lbl = `${title}: ${Number(pt.x).toFixed(2)} M (Δx ${Number(pt.y).toFixed(2)})`;
+          ctx.save();
+          ctx.font = 'bold 11px sans-serif';
+          const bw = ctx.measureText(lbl).width + 12, bh = 20;
+          let bx = side === 'left' ? px - bw - 10 : px + 10;
+          if (bx + bw > pad.left + plotW - 4) bx = px - bw - 10;
+          if (bx < pad.left + 4) bx = px + 10;
+          let by = side === 'left' ? py - bh - 8 : py + 8;
+          if (by < pad.top + 4) by = py + 10;
+          if (by + bh > pad.top + plotH - 22) by = py - bh - 10;
+          for (const b of usedBoxes) {
+            if (bx < b.x + b.w + 4 && bx + bw + 4 > b.x && by < b.y + b.h + 4 && by + bh + 4 > b.y) {
+              by = b.y - bh - 6;
+              if (by < pad.top + 4) by = b.y + b.h + 6;
+            }
+          }
+          usedBoxes.push({ x: bx, y: by, w: bw, h: bh });
+          ctx.fillStyle = 'rgba(255,255,255,0.95)';
+          ctx.strokeStyle = dark;
+          ctx.lineWidth = 1.4;
+          ctx.fillRect(bx, by, bw, bh);
+          ctx.strokeRect(bx, by, bw, bh);
+          ctx.fillStyle = dark;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(lbl, bx + 6, by + bh / 2);
+          ctx.restore();
+        };
+
+        if (isStudent && latestReaderPoint && guides) {
+          const rpx = xPx(latestReaderPoint.x), rpy = yPx(latestReaderPoint.y);
+          ctx.save();
+          ctx.strokeStyle = '#7C3AED';
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(pad.left, rpy);
+          ctx.lineTo(rpx, rpy);
+          ctx.lineTo(rpx, pad.top + plotH);
+          ctx.stroke();
+          ctx.fillStyle = '#7C3AED';
+          ctx.beginPath();
+          ctx.arc(rpx, rpy, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          drawAxisPill(ctx, `อ่านได้ ${latestReaderPoint.x.toFixed(2)} M`, rpx, pad.top + 12, '#7C3AED');
+        }
+
+        drawSample(state.mixPt?.[0], 'สารผสม', '#F59E0B', '#B45309', 'left');
+        drawSample(state.unkPt?.[0], 'น้ำเชื่อม X', '#E11D48', '#9F1239', 'right');
+
+        if (isStudent && stuHoverCoord) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(15,23,42,0.45)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(stuHoverCoord.px, pad.top);
+          ctx.lineTo(stuHoverCoord.px, pad.top + plotH);
+          ctx.moveTo(pad.left, stuHoverCoord.py);
+          ctx.lineTo(pad.left + plotW, stuHoverCoord.py);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = '#64748B';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(pad.left, pad.top, plotW, plotH);
+
+        ctx.fillStyle = '#1B4332';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        for (let i = 0; i <= 8; i++) {
+          ctx.fillText((i * 0.25).toFixed(2), xPx(i * 0.25), pad.top + plotH + 5);
+        }
+        ctx.fillText('ความเข้มข้นซูโครส (M) — ตารางย่อย 0.05 M', pad.left + plotW / 2, pad.top + plotH + 22);
+
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        for (let j = 0; j <= yMajSteps; j++) {
+          ctx.fillText((j * 0.5).toFixed(1), pad.left - 6, yPx(j * 0.5));
+        }
+        ctx.save();
+        ctx.translate(14, pad.top + plotH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = 'center';
+        ctx.fillText('ระยะเบี่ยงเบนแสง Δx (ซม.)', 0, 0);
+        ctx.restore();
+      }
+
+      function drawCryoChart(canvasId, temps) {
+        const p = prepCanvas(canvasId);
+        if (!p) return;
+        const { ctx, w, h } = p;
+        const pad = { left: 46, right: 16, top: 28, bottom: 36 };
+        const plotW = w - pad.left - pad.right;
+        const plotH = h - pad.top - pad.bottom;
+        let yMin = -8, yMax = 26;
+        ['m0', 'm1', 'm2', 'm3'].forEach(k => (temps[k] || []).forEach(v => {
+          if (v !== null && !isNaN(v)) {
+            if (v < yMin) yMin = Math.floor(v - 1);
+            if (v > yMax) yMax = Math.ceil(v + 2);
+          }
+        }));
+        const xPx = i => pad.left + (i / (TIME_POINTS.length - 1)) * plotW;
+        const yPx = v => pad.top + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
+
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 1;
+        for (let yv = Math.ceil(yMin / 5) * 5; yv <= yMax; yv += 5) {
+          const py = yPx(yv);
+          ctx.beginPath();
+          ctx.moveTo(pad.left, py);
+          ctx.lineTo(pad.left + plotW, py);
+          ctx.stroke();
+          ctx.fillStyle = '#475569';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(yv + '°', pad.left - 6, py);
+        }
+
+        TIME_POINTS.forEach((sec, i) => {
+          if (i % 2 === 0) {
+            const px = xPx(i);
+            ctx.beginPath();
+            ctx.moveTo(px, pad.top);
+            ctx.lineTo(px, pad.top + plotH);
+            ctx.stroke();
+            ctx.fillStyle = '#475569';
+            ctx.font = '11px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText(sec, px, pad.top + plotH + 5);
+          }
+        });
+
+        if (0 >= yMin && 0 <= yMax) {
+          ctx.save();
+          ctx.strokeStyle = '#94A3B8';
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.moveTo(pad.left, yPx(0));
+          ctx.lineTo(pad.left + plotW, yPx(0));
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        const series = [
+          { k: 'm0', c: '#0284C7', l: '0.0 m' },
+          { k: 'm1', c: '#2D6A4F', l: '1.0 m' },
+          { k: 'm2', c: '#D97706', l: '2.0 m' },
+          { k: 'm3', c: '#E11D48', l: '3.0 m' }
+        ];
+        let lx = pad.left;
+        series.forEach(s => {
+          ctx.fillStyle = s.c;
+          ctx.fillRect(lx, 9, 12, 4);
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(s.l, lx + 16, 15);
+          lx += 58;
+
+          const arr = temps[s.k] || [];
+          ctx.strokeStyle = s.c;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          let st = false;
+          arr.forEach((v, i) => {
+            if (v !== null && !isNaN(v)) {
+              if (!st) { ctx.moveTo(xPx(i), yPx(v)); st = true; }
+              else ctx.lineTo(xPx(i), yPx(v));
+            }
+          });
+          ctx.stroke();
+          arr.forEach((v, i) => {
+            if (v !== null && !isNaN(v)) {
+              ctx.beginPath();
+              ctx.arc(xPx(i), yPx(v), 3, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+        });
+
+        ctx.strokeStyle = '#64748B';
+        ctx.strokeRect(pad.left, pad.top, plotW, plotH);
+        ctx.fillStyle = '#1B4332';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('เวลา (วินาที)', pad.left + plotW / 2, pad.top + plotH + 20);
+      }
+
+      function drawTeacherBarChart() {
+        const p = prepCanvas('teacherAnalyticsChart');
+        if (!p) return;
+        const { ctx, w, h } = p;
+        const pad = { left: 42, right: 16, top: 28, bottom: 36 };
+        const plotW = w - pad.left - pad.right;
+        const plotH = h - pad.top - pad.bottom;
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, w, h);
+
+        const labels = teacherBarState.labels.length ? teacherBarState.labels : ['ยังไม่มีข้อมูล'];
+        const errData = teacherBarState.labels.length ? teacherBarState.errData : [0];
+        const scoreData = teacherBarState.labels.length ? teacherBarState.scoreData : [0];
+        const maxV = Math.max(29, ...errData, ...scoreData);
+
+        ctx.fillStyle = '#F59E0B';
+        ctx.fillRect(pad.left, 9, 12, 10);
+        ctx.fillStyle = '#334155';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('% Error สารปริศนา', pad.left + 16, 18);
+        ctx.fillStyle = '#2D6A4F';
+        ctx.fillRect(pad.left + 135, 9, 12, 10);
+        ctx.fillText('คะแนนรวม (/29)', pad.left + 151, 18);
+
+        ctx.strokeStyle = '#E2E8F0';
+        for (let i = 0; i <= 4; i++) {
+          const v = (maxV / 4) * i, py = pad.top + plotH - (v / maxV) * plotH;
+          ctx.beginPath();
+          ctx.moveTo(pad.left, py);
+          ctx.lineTo(pad.left + plotW, py);
+          ctx.stroke();
+          ctx.fillStyle = '#64748B';
+          ctx.font = '11px sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(v.toFixed(0), pad.left - 6, py + 4);
+        }
+
+        const gw = plotW / labels.length;
+        const bw = Math.min(24, Math.max(8, gw * 0.28));
+        labels.forEach((lbl, i) => {
+          const cx = pad.left + gw * i + gw / 2;
+          const h1 = (errData[i] / maxV) * plotH;
+          const h2 = (scoreData[i] / maxV) * plotH;
+          ctx.fillStyle = '#F59E0B';
+          ctx.fillRect(cx - bw - 2, pad.top + plotH - h1, bw, h1);
+          ctx.fillStyle = '#2D6A4F';
+          ctx.fillRect(cx + 2, pad.top + plotH - h2, bw, h2);
+          ctx.fillStyle = '#1E293B';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(lbl, cx, pad.top + plotH + 16);
+        });
+        ctx.strokeStyle = '#94A3B8';
+        ctx.strokeRect(pad.left, pad.top, plotW, plotH);
+      }
+
+      function drawAllVisibleCharts() {
+        requestAnimationFrame(() => {
+          if (currentMode === 'student') {
+            if (!document.getElementById('stu-tab-1').classList.contains('hidden')) {
+              drawLaserChart('stuLaserChart', stuLaserState, true);
+            }
+            if (!document.getElementById('stu-tab-2').classList.contains('hidden')) {
+              drawCryoChart('stuCryoChart', stuCryoState);
+            }
+          } else {
+            if (!document.getElementById('t-tab-1').classList.contains('hidden')) {
+              drawTeacherBarChart();
+            }
+            if (!document.getElementById('t-tab-2').classList.contains('hidden')) {
+              if (!document.getElementById('ans-tab-1').classList.contains('hidden')) {
+                drawLaserChart('ansLaserChart', ansLaserState, false);
+              }
+              if (!document.getElementById('ans-tab-2').classList.contains('hidden')) {
+                drawCryoChart('ansCryoChart', ansCryoState);
+              }
+            }
+          }
+          if (!document.getElementById('grade-modal').classList.contains('hidden')) {
+            drawLaserChart('modalLaserChart', modalLaserState, false);
+            drawCryoChart('modalCryoChart', modalCryoState);
+          }
+        });
+      }
+
+      function attachLaserPointer() {
+        const canvas = document.getElementById('stuLaserChart');
+        const readout = document.getElementById('laser-hover-readout');
+        if (!canvas || !readout) return;
+        const move = (cx, cy) => {
+          const m = window._stuLaserBox;
+          if (!m) return;
+          const r = canvas.getBoundingClientRect();
+          const px = cx - r.left, py = cy - r.top;
+          if (px >= m.pad.left && px <= m.pad.left + m.plotW && py >= m.pad.top && py <= m.pad.top + m.plotH) {
+            const xv = m.xMin + ((px - m.pad.left) / m.plotW) * (m.xMax - m.xMin);
+            const yv = m.yMin + ((m.pad.top + m.plotH - py) / m.plotH) * (m.yMax - m.yMin);
+            stuHoverCoord = { px, py };
+            readout.textContent = `พิกัดเคอร์เซอร์: ${Math.max(0, xv).toFixed(2)} M , ${Math.max(0, yv).toFixed(2)} ซม.`;
+            drawLaserChart('stuLaserChart', stuLaserState, true);
+          } else if (stuHoverCoord) {
+            stuHoverCoord = null;
+            readout.textContent = 'พิกัดเคอร์เซอร์: — M , — ซม.';
+            drawLaserChart('stuLaserChart', stuLaserState, true);
+          }
+        };
+        canvas.addEventListener('mousemove', e => move(e.clientX, e.clientY));
+        canvas.addEventListener('touchmove', e => { if (e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        canvas.addEventListener('mouseleave', () => {
+          stuHoverCoord = null;
+          readout.textContent = 'พิกัดเคอร์เซอร์: — M , — ซม.';
+          drawLaserChart('stuLaserChart', stuLaserState, true);
+        });
+      }
+
+      function exportCanvasPNG(id, fn) {
+        const c = document.getElementById(id);
+        if (!c) return;
+        const a = document.createElement('a');
+        a.download = fn;
+        a.href = c.toDataURL('image/png');
+        a.click();
+        showToast(`ดาวน์โหลด ${fn} แล้ว`);
+      }
+
+      // ==================== STUDENT MODULE 1 & 2 LOGIC ====================
+      function populateGroupSelects() {
+        let html = '<option value="">-- เลือกเลขที่ --</option>';
+        for (let i = 1; i <= 40; i++) html += `<option value="${i}">เลขที่ ${i}</option>`;
+        document.getElementById('stu-group').innerHTML = html;
+        document.getElementById('score-check-group').innerHTML = html;
+      }
+
+      function renderStudentRoomSelect() {
+        const t = getActiveTerm();
+        if (!t) return;
+        const sel = document.getElementById('stu-room');
+        const prev = sel.value;
+        sel.innerHTML = t.classrooms.map(r => `<option value="${r.id}">${r.name}${r.isOpen ? '' : ' (ปิดรับงาน)'}</option>`).join('');
+        if (prev && t.classrooms.some(r => r.id === prev)) sel.value = prev;
+        handleStudentRoomChange();
+      }
+
+      function handleStudentRoomChange() {
+        clearFieldError('stu-room');
+        const r = getRoomObj(getActiveTerm()?.id, document.getElementById('stu-room').value);
+        if (r) {
+          document.getElementById('stu-mix-room-tag').textContent = r.name;
+          document.getElementById('stu-room-tag').textContent = r.name;
+          document.getElementById('room-closed-banner').classList.toggle('hidden', r.isOpen);
+
+          const mixKeyVal = typeof r.mixKey === 'number' ? r.mixKey : 1.50;
+          document.getElementById('stu-mix-reveal-badge').innerHTML = r.revealMixKey
+            ? `<span class="badge badge-sci">เฉลย: ${mixKeyVal.toFixed(2)} M</span>`
+            : `<span class="text-muted">(ซ่อนค่าเฉลย)</span>`;
+
+          document.getElementById('stu-reveal-badge').innerHTML = r.revealKey
+            ? `<span class="badge badge-sci">เฉลย: ${r.unknownKey.toFixed(2)} M</span>`
+            : `<span class="text-muted">(ซ่อนค่าเฉลย)</span>`;
+        }
+        updateModule1();
+      }
+
+      function linearReg(pts) {
+        const n = pts.length;
+        if (n < 2) return null;
+        let sx = 0, sy = 0, sxy = 0, sx2 = 0;
+        pts.forEach(p => { sx += p.x; sy += p.y; sxy += p.x * p.y; sx2 += p.x * p.x; });
+        const den = n * sx2 - sx * sx;
+        if (Math.abs(den) < 1e-12) return null;
+        const slope = (n * sxy - sx * sy) / den;
+        const intercept = (sy - slope * sx) / n;
+        const ym = sy / n;
+        let sst = 0, ssr = 0;
+        pts.forEach(p => {
+          sst += (p.y - ym) ** 2;
+          ssr += (p.y - (slope * p.x + intercept)) ** 2;
+        });
+        return { slope, intercept, r2: sst === 0 ? 1 : Math.max(0, 1 - ssr / sst) };
+      }
+
+      function toggleCalibrationGuides() {
+        showCalibrationGuides = !showCalibrationGuides;
+        document.getElementById('btn-toggle-guides-text').textContent = showCalibrationGuides ? 'เส้นประอ่านค่า: เปิด' : 'เส้นประอ่านค่า: ปิด';
+        drawLaserChart('stuLaserChart', stuLaserState, true);
+      }
+
+      function updateConcentrationReader() {
+        const dx = parseFloat(document.getElementById('m1-reader-dx').value);
+        const res = document.getElementById('m1-reader-result');
+        if (isNaN(dx)) {
+          res.textContent = '— M';
+          latestReaderPoint = null;
+          drawLaserChart('stuLaserChart', stuLaserState, true);
+          return;
+        }
+        if (!latestRegression || Math.abs(latestRegression.slope) < 1e-6) {
+          res.textContent = 'กรอกสารมาตรฐานก่อน';
+          latestReaderPoint = null;
+          return;
+        }
+        const c = Math.max(0, (dx - latestRegression.intercept) / latestRegression.slope);
+        res.textContent = `${c.toFixed(2)} M`;
+        latestReaderPoint = { x: Number(c.toFixed(3)), y: dx };
+        drawLaserChart('stuLaserChart', stuLaserState, true);
+      }
+
+      function applyReaderToTarget(target) {
+        const dx = parseFloat(document.getElementById('m1-reader-dx').value);
+        if (isNaN(dx) || !latestReaderPoint) {
+          showToast('กรุณากรอกค่า Δx ในตัวช่วยอ่านกราฟและมีเส้นมาตรฐานก่อน', 'warning');
+          return;
+        }
+        const p0 = parseFloat(document.getElementById('m1-pos-0').value);
+        const posCalc = !isNaN(p0) ? Number((p0 + dx).toFixed(2)) : '';
+        const cStr = latestReaderPoint.x.toFixed(2);
+        const prefix = target === 'mix' ? 'm1-mix' : 'm1-unk';
+        if (posCalc !== '' && !document.getElementById(`${prefix}-pos`).value) {
+          document.getElementById(`${prefix}-pos`).value = posCalc;
+        }
+        document.getElementById(`${prefix}-conc`).value = cStr;
+        onModule1Input();
+        showToast(`นำค่า ${cStr} M ใส่ลงตารางเรียบร้อยแล้ว`);
+      }
+
+      function onModule1Input() {
+        updateModule1();
+        scheduleDraftSave();
+      }
+
+      function updateModule1() {
+        const p0 = parseFloat(document.getElementById('m1-pos-0').value);
+        const pts = [];
+        STD_CONCS.forEach((c, i) => {
+          const pi = parseFloat(document.getElementById(`m1-pos-${i}`).value);
+          const el = document.getElementById(`m1-dx-${i}`);
+          if (!isNaN(p0) && !isNaN(pi)) {
+            const dx = Number((pi - p0).toFixed(3));
+            el.textContent = dx.toFixed(2);
+            pts.push({ x: c, y: dx });
+          } else {
+            el.textContent = '—';
+          }
+        });
+
+        const reg = linearReg(pts);
+        latestRegression = reg;
+        let trend = [], maxY = 5.0;
+        if (reg) {
+          const s = reg.intercept >= 0 ? '+' : '-';
+          document.getElementById('m1-eq').textContent = `Δx = ${reg.slope.toFixed(2)}C ${s} ${Math.abs(reg.intercept).toFixed(2)}`;
+          document.getElementById('m1-r2').textContent = reg.r2.toFixed(4);
+          document.getElementById('m1-slope').textContent = `${reg.slope.toFixed(3)}`;
+          document.getElementById('m1-intercept').textContent = `${reg.intercept.toFixed(3)}`;
+          const ye = reg.slope * 2.2 + reg.intercept;
+          trend = [{ x: 0, y: reg.intercept }, { x: 2.2, y: ye }];
+          maxY = Math.max(maxY, ye);
+        } else {
+          ['m1-eq', 'm1-r2', 'm1-slope', 'm1-intercept'].forEach((id, idx) => {
+            document.getElementById(id).textContent = idx === 0 ? 'รอข้อมูล...' : '—';
+          });
+        }
+
+        const room = getRoomObj(getActiveTerm()?.id, document.getElementById('stu-room').value);
+
+        const mixP = parseFloat(document.getElementById('m1-mix-pos').value);
+        const mixDxEl = document.getElementById('m1-mix-dx');
+        let mixD = NaN;
+        if (!isNaN(mixP)) {
+          if (!isNaN(p0)) {
+            mixD = Number((mixP - p0).toFixed(3));
+            mixDxEl.textContent = mixD.toFixed(2);
+          } else {
+            mixDxEl.innerHTML = '<span class="text-xs text-rose">กรอก 0.0 M ก่อน</span>';
+          }
+        } else {
+          mixDxEl.textContent = '—';
+        }
+        const mixC = parseFloat(document.getElementById('m1-mix-conc').value);
+        const mixPt = (!isNaN(mixC) && !isNaN(mixD)) ? [{ x: mixC, y: mixD }] : [];
+        if (!isNaN(mixD)) maxY = Math.max(maxY, mixD + 0.5);
+
+        const mixEval = document.getElementById('m1-mix-eval');
+        if (!isNaN(mixP) && !isNaN(mixD) && !isNaN(mixC)) {
+          const mKey = (room && typeof room.mixKey === 'number') ? room.mixKey : 1.50;
+          if (room && room.revealMixKey) {
+            const err = (Math.abs(mixC - mKey) / mKey) * 100;
+            mixEval.innerHTML = err <= 10
+              ? `<span class="badge badge-ok">เฉลย ${mKey.toFixed(2)} M • Err ${err.toFixed(2)}% (ผ่านเกณฑ์)</span>`
+              : `<span class="badge badge-err">เฉลย ${mKey.toFixed(2)} M • Err ${err.toFixed(2)}% (เกิน 10%)</span>`;
+          } else {
+            mixEval.innerHTML = '<span class="badge badge-sci">บันทึกแล้ว (รอครูเปิดเฉลย)</span>';
+          }
+        } else {
+          mixEval.innerHTML = '<span class="text-xs text-muted" style="font-weight:400;">รอข้อมูลครบ</span>';
+        }
+
+        const unkP = parseFloat(document.getElementById('m1-unk-pos').value);
+        const unkDxEl = document.getElementById('m1-unk-dx');
+        let unkD = NaN;
+        if (!isNaN(unkP)) {
+          if (!isNaN(p0)) {
+            unkD = Number((unkP - p0).toFixed(3));
+            unkDxEl.textContent = unkD.toFixed(2);
+          } else {
+            unkDxEl.innerHTML = '<span class="text-xs text-rose">กรอก 0.0 M ก่อน</span>';
+          }
+        } else {
+          unkDxEl.textContent = '—';
+        }
+        const unkC = parseFloat(document.getElementById('m1-unk-conc').value);
+        const unkPt = (!isNaN(unkC) && !isNaN(unkD)) ? [{ x: unkC, y: unkD }] : [];
+        if (!isNaN(unkD)) maxY = Math.max(maxY, unkD + 0.5);
+
+        const unkEval = document.getElementById('m1-unk-eval');
+        if (!isNaN(unkP) && !isNaN(unkD) && !isNaN(unkC)) {
+          if (room && room.revealKey) {
+            const err = (Math.abs(unkC - room.unknownKey) / room.unknownKey) * 100;
+            unkEval.innerHTML = err <= 10
+              ? `<span class="badge badge-ok">เฉลย ${room.unknownKey.toFixed(2)} M • Err ${err.toFixed(2)}% (ผ่านเกณฑ์)</span>`
+              : `<span class="badge badge-err">เฉลย ${room.unknownKey.toFixed(2)} M • Err ${err.toFixed(2)}% (เกิน 10%)</span>`;
+          } else {
+            unkEval.innerHTML = '<span class="badge badge-sci">บันทึกแล้ว (รอครูเปิดเฉลย)</span>';
+          }
+        } else {
+          unkEval.innerHTML = '<span class="text-xs text-muted" style="font-weight:400;">รอข้อมูลครบ</span>';
+        }
+
+        const rVal = parseFloat(document.getElementById('m1-reader-dx')?.value);
+        if (!isNaN(rVal) && reg && Math.abs(reg.slope) >= 1e-6) {
+          const c = Math.max(0, (rVal - reg.intercept) / reg.slope);
+          document.getElementById('m1-reader-result').textContent = `${c.toFixed(2)} M`;
+          latestReaderPoint = { x: Number(c.toFixed(3)), y: rVal };
+        }
+
+        stuLaserState = { pts, trend, mixPt, unkPt, maxY: Math.ceil(maxY * 2) / 2 };
+        drawLaserChart('stuLaserChart', stuLaserState, true);
+      }
+
+      // ==================== STOPWATCH & MODULE 2 ====================
+      function beep15s() {
+        try {
+          const ac = new (window.AudioContext || window.webkitAudioContext)();
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.frequency.value = 880;
+          g.gain.setValueAtTime(0.12, ac.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.28);
+          o.connect(g);
+          g.connect(ac.destination);
+          o.start();
+          o.stop(ac.currentTime + 0.28);
+        } catch (e) {}
+      }
+
+      function toggleStopwatch() {
+        const btn = document.getElementById('sw-start-btn');
+        if (swRunning) {
+          clearInterval(swInterval);
+          swRunning = false;
+          btn.textContent = 'จับเวลาต่อ';
+          btn.className = 'btn btn-sci';
+        } else {
+          swRunning = true;
+          btn.textContent = 'หยุดชั่วคราว';
+          btn.className = 'btn btn-amber';
+          swInterval = setInterval(() => {
+            swSeconds++;
+            document.getElementById('sw-display').textContent = `${String(Math.floor(swSeconds / 60)).padStart(2, '0')}:${String(swSeconds % 60).padStart(2, '0')}`;
+            document.getElementById('sw-sec-badge').textContent = `${swSeconds} วินาที`;
+            if (swSeconds % 15 === 0 && swSeconds <= 240) {
+              beep15s();
+              document.querySelectorAll('#m2-temp-tbody tr').forEach(tr => tr.classList.remove('active-time-row'));
+              document.getElementById(`m2-row-${swSeconds}`)?.classList.add('active-time-row');
+              showToast(`ครบ ${swSeconds} วินาทีแล้ว บันทึกอุณหภูมิได้เลย`, 'warning');
+            }
+          }, 1000);
+        }
+      }
+
+      function resetStopwatch() {
+        clearInterval(swInterval);
+        swRunning = false;
+        swSeconds = 0;
+        document.getElementById('sw-display').textContent = '00:00';
+        document.getElementById('sw-sec-badge').textContent = '0 วินาที';
+        document.querySelectorAll('#m2-temp-tbody tr').forEach(tr => tr.classList.remove('active-time-row'));
+        const btn = document.getElementById('sw-start-btn');
+        btn.textContent = 'เริ่มจับเวลา';
+        btn.className = 'btn btn-sci';
+      }
+
+      function buildCryoTableRows() {
+        document.getElementById('m2-temp-tbody').innerHTML = TIME_POINTS.map((sec, r) =>
+          `<tr id="m2-row-${sec}"><td class="font-bold" style="background:var(--slate-50);">${sec}</td>` +
+          [0, 1, 2, 3].map(c => `<td><input type="number" step="0.1" id="m2-t-${c}-${r}" oninput="onModule2TempInput()" class="student-input cell-input-sm"></td>`).join('') + `</tr>`
+        ).join('');
+      }
+
+      function onModule2TempInput() {
+        updateModule2Chart();
+        scheduleDraftSave();
+      }
+
+      function updateModule2Chart() {
+        for (let c = 0; c < 4; c++) {
+          stuCryoState[`m${c}`] = TIME_POINTS.map((_, r) => {
+            const v = parseFloat(document.getElementById(`m2-t-${c}-${r}`).value);
+            return isNaN(v) ? null : v;
+          });
+        }
+        drawCryoChart('stuCryoChart', stuCryoState);
+      }
+
+      function onModule2SummaryInput() {
+        updateModule2Summary();
+        scheduleDraftSave();
+      }
+
+      function updateModule2Summary() {
+        const tf0 = parseFloat(document.getElementById('m2-tf-0').value);
+        document.getElementById('m2-dtf-0').textContent = isNaN(tf0) ? '—' : '0.00';
+        for (let i = 1; i <= 3; i++) {
+          const tfi = parseFloat(document.getElementById(`m2-tf-${i}`).value);
+          const th = 1.86 * CRYO_CONCS[i];
+          if (!isNaN(tf0) && !isNaN(tfi)) {
+            const dtf = tf0 - tfi;
+            const err = (Math.abs(dtf - th) / th) * 100;
+            document.getElementById(`m2-dtf-${i}`).textContent = dtf.toFixed(2);
+            document.getElementById(`m2-err-${i}`).textContent = `${err.toFixed(2)}%`;
+          } else {
+            document.getElementById(`m2-dtf-${i}`).textContent = '—';
+            document.getElementById(`m2-err-${i}`).textContent = '—';
+          }
+        }
+      }
+
+      function pullEvidenceFromLab() {
+        const dx1 = document.getElementById('m1-dx-2').textContent;
+        const dx2 = document.getElementById('m1-dx-4').textContent;
+        const unkC = document.getElementById('m1-unk-conc').value;
+        const tf1 = document.getElementById('m2-tf-1').value;
+        const tf3 = document.getElementById('m2-tf-3').value;
+        const parts = [];
+        if (dx1 !== '—' && dx2 !== '—') parts.push(`จากโมดูลที่ 1 (เลเซอร์) น้ำตาล 2.0 M เบี่ยงเบน Δx = ${dx2} ซม. มากกว่า 1.0 M (${dx1} ซม.)`);
+        if (unkC) parts.push(`และอ่านความเข้มข้นน้ำเชื่อมปริศนาได้ ${unkC} M`);
+        if (tf1 && tf3) parts.push(`ส่วนโมดูลที่ 2 เมื่อเพิ่มความเข้มข้นจาก 1.0 m เป็น 3.0 m จุดเยือกแข็งลดจาก ${tf1}°C เหลือ ${tf3}°C`);
+        if (!parts.length) {
+          showToast('กรุณากรอกข้อมูลในโมดูล 1 หรือ 2 ก่อนดึงหลักฐาน', 'warning');
+          return;
+        }
+        document.getElementById('cer-evidence').value = parts.join(' ');
+        scheduleDraftSave();
+        showToast('ดึงตัวเลขผลทดลองเรียบร้อย');
+      }
+
+      function loadStudentDemo() {
+        const room = getRoomObj(getActiveTerm()?.id, document.getElementById('stu-room').value);
+        document.getElementById('stu-group').value = '1';
+        clearFieldError('stu-group');
+        document.getElementById('stu-members').value = 'นายกิตติภพ ใจดี, น.ส.พรพิมล รักเรียน, นายธนากร สุขสันต์';
+        [5.0, 6.0, 7.0, 8.1, 9.2].forEach((v, i) => document.getElementById(`m1-pos-${i}`).value = v.toFixed(1));
+        const mKey = (room && typeof room.mixKey === 'number') ? room.mixKey : 1.50;
+        const uKey = room ? room.unknownKey : 1.20;
+        document.getElementById('m1-mix-pos').value = (5.0 + 2.10 * mKey - 0.04).toFixed(1);
+        document.getElementById('m1-mix-conc').value = (mKey - 0.02).toFixed(2);
+        document.getElementById('m1-unk-pos').value = (5.0 + 2.10 * uKey - 0.04).toFixed(1);
+        document.getElementById('m1-unk-conc').value = uKey.toFixed(2);
+        updateModule1();
+
+        [ansCryoState.m0, ansCryoState.m1, ansCryoState.m2, ansCryoState.m3].forEach((arr, c) => {
+          arr.forEach((v, r) => document.getElementById(`m2-t-${c}-${r}`).value = v.toFixed(1));
+        });
+        [0.0, -1.8, -3.6, -5.4].forEach((v, i) => document.getElementById(`m2-tf-${i}`).value = v.toFixed(1));
+        updateModule2Chart();
+        updateModule2Summary();
+
+        document.getElementById('cer-claim').value = 'สูตรที่เบี่ยงเบนแสงเลเซอร์มากกว่าคือสูตรที่เข้มข้นกว่า และน้ำเชื่อมสูตรที่เข้มข้นกว่าจะแข็งตัวช้ากว่าเมื่อนำไปทำไอศกรีมหรือสเลอปี้';
+        pullEvidenceFromLab();
+        document.getElementById('cer-reasoning').value = 'สารละลายซูโครสเข้มข้นสูงมีดัชนีหักเหแสง (n) สูงขึ้นจึงหักเหเลเซอร์ได้มากขึ้น และตามสมบัติคอลลิเกทีฟ (ΔTf = Kf·m) โมเลกุลตัวละลายที่มากขึ้นจะขัดขวางการเกิดผลึกน้ำแข็ง ทำให้จุดเยือกแข็งลดต่ำลง';
+        scheduleDraftSave();
+        showToast('โหลดข้อมูลตัวอย่างเรียบร้อยแล้ว');
+      }
+
+      function clearStudentForm() {
+        openConfirmModal('ล้างข้อมูลในหน้าจอ', 'ต้องการล้างข้อมูลที่กรอกทั้งหมดใช่หรือไม่?', () => {
+          document.getElementById('stu-group').value = '';
+          document.getElementById('stu-members').value = '';
+          STD_CONCS.forEach((_, i) => document.getElementById(`m1-pos-${i}`).value = '');
+          ['m1-mix-pos', 'm1-mix-conc', 'm1-unk-pos', 'm1-unk-conc', 'm1-reader-dx', 'cer-claim', 'cer-evidence', 'cer-reasoning'].forEach(id => {
+            document.getElementById(id).value = '';
+          });
+          for (let c = 0; c < 4; c++) TIME_POINTS.forEach((_, r) => document.getElementById(`m2-t-${c}-${r}`).value = '');
+          for (let i = 0; i < 4; i++) document.getElementById(`m2-tf-${i}`).value = '';
+          latestReaderPoint = null;
+          updateModule1();
+          updateModule2Chart();
+          updateModule2Summary();
+          try { localStorage.removeItem(KEY_DRAFT); } catch (e) {}
+          showToast('ล้างข้อมูลเรียบร้อย');
+        });
+      }
+
+      // ==================== SUBMISSION & SCORE CHECK ====================
+      function buildPayload(room, term, groupNo) {
+        const p0 = parseFloat(document.getElementById('m1-pos-0').value);
+        const stdPos = [], stdDx = [], pts = [];
+        STD_CONCS.forEach((c, i) => {
+          const pi = parseFloat(document.getElementById(`m1-pos-${i}`).value);
+          stdPos.push(isNaN(pi) ? null : pi);
+          if (!isNaN(p0) && !isNaN(pi)) {
+            const d = Number((pi - p0).toFixed(3));
+            stdDx.push(d);
+            pts.push({ x: c, y: d });
+          } else {
+            stdDx.push(null);
+          }
+        });
+        const reg = linearReg(pts);
+        const mixPos = parseFloat(document.getElementById('m1-mix-pos').value);
+        const mixDx = (!isNaN(p0) && !isNaN(mixPos)) ? Number((mixPos - p0).toFixed(3)) : null;
+        const mixConc = parseFloat(document.getElementById('m1-mix-conc').value);
+        const mKey = (room && typeof room.mixKey === 'number') ? room.mixKey : 1.50;
+        const mixErr = (!isNaN(mixConc) && mKey > 0) ? Number(((Math.abs(mixConc - mKey) / mKey) * 100).toFixed(2)) : null;
+
+        const unkPos = parseFloat(document.getElementById('m1-unk-pos').value);
+        const unkDx = (!isNaN(p0) && !isNaN(unkPos)) ? Number((unkPos - p0).toFixed(3)) : null;
+        const unkConc = parseFloat(document.getElementById('m1-unk-conc').value);
+        const unkErr = (!isNaN(unkConc) && room?.unknownKey) ? Number(((Math.abs(unkConc - room.unknownKey) / room.unknownKey) * 100).toFixed(2)) : null;
+
+        const cryoTemps = {};
+        for (let c = 0; c < 4; c++) {
+          cryoTemps[`m${c}`] = TIME_POINTS.map((_, r) => {
+            const v = parseFloat(document.getElementById(`m2-t-${c}-${r}`).value);
+            return isNaN(v) ? null : v;
+          });
+        }
+        const tfExp = [0, 1, 2, 3].map(i => {
+          const v = parseFloat(document.getElementById(`m2-tf-${i}`).value);
+          return isNaN(v) ? null : v;
+        });
+        const errs = [];
+        if (tfExp[0] !== null) {
+          for (let i = 1; i <= 3; i++) {
+            if (tfExp[i] !== null) errs.push((Math.abs((tfExp[0] - tfExp[i]) - 1.86 * CRYO_CONCS[i]) / (1.86 * CRYO_CONCS[i])) * 100);
+          }
+        }
+        const now = Date.now();
+        return {
+          id: `sub_${now}_${Math.floor(Math.random() * 1000)}`,
+          refCode: `GMSL-${String(now).slice(-5)}`,
+          termId: term.id,
+          termName: term.name,
+          roomId: room.id,
+          classroom: room.name,
+          groupNo,
+          members: document.getElementById('stu-members').value.trim() || 'ไม่ระบุชื่อ',
+          submittedAt: now,
+          module1: {
+            stdPos,
+            stdDx,
+            slope: reg ? Number(reg.slope.toFixed(4)) : null,
+            intercept: reg ? Number(reg.intercept.toFixed(4)) : null,
+            r2: reg ? Number(reg.r2.toFixed(4)) : null,
+            mixPos: isNaN(mixPos) ? null : mixPos,
+            mixDx,
+            mixConc: isNaN(mixConc) ? null : mixConc,
+            mixKey: mKey,
+            mixError: mixErr,
+            unkPos: isNaN(unkPos) ? null : unkPos,
+            unkDx,
+            unkConc: isNaN(unkConc) ? null : unkConc,
+            unkKey: room?.unknownKey ?? 1.20,
+            unkError: unkErr
+          },
+          module2: {
+            cryoTemps,
+            tfExp,
+            avgCryoError: errs.length ? Number((errs.reduce((a, b) => a + b, 0) / errs.length).toFixed(2)) : null
+          },
+          cer: {
+            claim: document.getElementById('cer-claim').value.trim(),
+            evidence: document.getElementById('cer-evidence').value.trim(),
+            reasoning: document.getElementById('cer-reasoning').value.trim()
+          },
+          grading: { graded: false, g1: 0, g2: 0, mixScore: 0, unkScore: 0, labTotal: 0, c: 0, e: 0, r: 0, total: 0, grandTotal: 0, feedback: '' }
+        };
+      }
+
+      function submitStudentLab() {
+        const term = getActiveTerm();
+        const room = getRoomObj(term?.id, document.getElementById('stu-room').value);
+        if (!room) { showToast('กรุณาเลือกห้องเรียน', 'error'); return; }
+        if (!room.isOpen) { showToast(`ห้อง ${room.name} ปิดรับการส่งงานชั่วคราว`, 'error'); return; }
+        const gNo = parseInt(document.getElementById('stu-group').value, 10);
+        if (!gNo) {
+          document.getElementById('stu-group').classList.add('input-error');
+          showToast('กรุณาเลือกเลขที่ (1–40) ก่อนบันทึกส่งงาน', 'error');
+          return;
+        }
+        const payload = buildPayload(room, term, gNo);
+        const dupIdx = allSubmissions.findIndex(s => s.termId === payload.termId && (s.roomId === payload.roomId || s.classroom === payload.classroom) && Number(s.groupNo) === payload.groupNo);
+        const doSave = (replace) => {
+          if (replace && dupIdx !== -1) allSubmissions[dupIdx] = payload;
+          else allSubmissions.push(payload);
+          persistLocalState();
+          if (hubConfig.googleSheetUrl) {
+            try {
+              fetch(hubConfig.googleSheetUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+              });
+            } catch (e) {}
+          }
+          document.getElementById('modal-receipt-meta').textContent = `ภาคเรียน ${payload.termName} • ห้อง ${payload.classroom} เลขที่ ${payload.groupNo}`;
+          document.getElementById('modal-receipt-code').textContent = payload.refCode;
+          document.getElementById('modal-receipt-time').textContent = new Date(payload.submittedAt).toLocaleString('th-TH');
+          document.getElementById('modal-receipt-storage').textContent = hubConfig.googleSheetUrl ? 'บันทึกในอุปกรณ์ + ส่ง Google Sheets แล้ว' : 'บันทึกในอุปกรณ์เรียบร้อย';
+          document.getElementById('submit-modal').classList.remove('hidden');
+        };
+        if (dupIdx !== -1) {
+          openConfirmModal(`พบข้อมูลเดิมของ ${room.name} เลขที่ ${gNo}`, 'ต้องการส่งทับข้อมูลเดิมหรือไม่?', () => doSave(true));
+        } else {
+          doSave(false);
+        }
+      }
+
+      function closeSubmitModal() {
+        document.getElementById('submit-modal').classList.add('hidden');
+      }
+
+      function openStudentScoreModal() {
+        const t = getActiveTerm();
+        if (!t) return;
+        const rSel = document.getElementById('score-check-room');
+        rSel.innerHTML = t.classrooms.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+        rSel.value = document.getElementById('stu-room').value || t.classrooms[0]?.id;
+        document.getElementById('score-check-group').value = document.getElementById('stu-group').value || '1';
+        renderStudentScoreResult();
+        document.getElementById('student-score-modal').classList.remove('hidden');
+      }
+
+      function closeStudentScoreModal() {
+        document.getElementById('student-score-modal').classList.add('hidden');
+      }
+
+      function renderStudentScoreResult() {
+        const t = getActiveTerm();
+        const rid = document.getElementById('score-check-room').value;
+        const gNo = parseInt(document.getElementById('score-check-group').value, 10);
+        const room = getRoomObj(t?.id, rid);
+        const box = document.getElementById('student-score-content');
+        if (!room || !gNo) {
+          box.innerHTML = '<div class="stat-box text-center text-muted">กรุณาเลือกห้องเรียนและเลขที่</div>';
+          return;
+        }
+        const sub = allSubmissions.find(s => s.termId === t.id && (s.roomId === room.id || s.classroom === room.name) && Number(s.groupNo) === gNo);
+        if (!sub) {
+          box.innerHTML = `<div class="stat-box text-center text-muted">ยังไม่มีประวัติการส่งงานของ <b>${room.name} เลขที่ ${gNo}</b></div>`;
+          return;
+        }
+
+        const mKey = typeof room.mixKey === 'number' ? room.mixKey : 1.50;
+        const mixHtml = room.revealMixKey
+          ? `เฉลย <b>${mKey.toFixed(2)} M</b> | อ่านได้ <b>${sub.module1?.mixConc ?? '—'} M</b> (Err ${calcMixErr(sub).err ?? '—'}%)`
+          : `<span class="text-muted">รอครูเปิดเผยเฉลยสารผสม</span>`;
+
+        const keyHtml = room.revealKey
+          ? `เฉลย <b>${room.unknownKey.toFixed(2)} M</b> | อ่านได้ <b>${sub.module1?.unkConc ?? '—'} M</b> (Err ${calcUnkErr(sub).err ?? '—'}%)`
+          : `<span class="text-muted">รอครูเปิดเผยเฉลยน้ำเชื่อมปริศนา</span>`;
+
+        let scoreHtml = '';
+        if (!room.allowViewScore) {
+          scoreHtml = `<div class="stat-box stat-box-amber text-center">🔒 <b>ครูยังไม่เปิดให้ดูผลคะแนนของห้องนี้</b></div>`;
+        } else if (!sub.grading?.graded) {
+          scoreHtml = `<div class="stat-box stat-box-amber text-center">⏳ <b>ส่งงานแล้ว รอครูตรวจให้คะแนน</b></div>`;
+        } else {
+          const g = normalizeGrading(sub.grading);
+          scoreHtml = `<div class="stat-box stat-box-green space-y-3">
+            <div class="flex items-center justify-between">
+              <strong class="text-sci">🏆 ผลคะแนนรวมสุทธิ:</strong>
+              <strong class="text-lg text-sci">${g.grandTotal} / 29 คะแนน</strong>
+            </div>
+            <div class="grid grid-2" style="gap:6px; font-size:12px;">
+              <div class="stat-box" style="padding:6px 8px;">กราฟ 1 (Calibration): <b>${g.g1} / 5</b></div>
+              <div class="stat-box" style="padding:6px 8px;">กราฟ 2 (Cooling): <b>${g.g2} / 5</b></div>
+              <div class="stat-box" style="padding:6px 8px;">สารละลายผสม: <b>${g.mixScore} / 5</b></div>
+              <div class="stat-box" style="padding:6px 8px;">น้ำเชื่อมปริศนา X: <b>${g.unkScore} / 5</b></div>
+            </div>
+            <div class="stat-box" style="padding:6px 8px; font-size:12px;">
+              ใบกิจกรรม CER: <b>${g.total} / 9</b> (C:${g.c}, E:${g.e}, R:${g.r})
+            </div>
+            ${g.feedback ? `<div class="text-xs" style="background:#fff;padding:8px;border-radius:8px;border:1px solid var(--g200);"><b>💬 คอมเมนต์ครู:</b> ${g.feedback}</div>` : ''}
+          </div>`;
+        }
+
+        box.innerHTML = `<div class="space-y-3 text-sm">
+          <div class="stat-box"><div><b>${sub.classroom} เลขที่ ${sub.groupNo}</b> (รหัส ${sub.refCode})</div><div class="text-xs text-muted">${sub.members}</div></div>
+          <div class="stat-box"><div class="text-xs font-bold text-sci">สารละลายผสม:</div><div class="text-xs mt-1">${mixHtml}</div></div>
+          <div class="stat-box"><div class="text-xs font-bold text-sci">น้ำเชื่อมปริศนา (Unknown X):</div><div class="text-xs mt-1">${keyHtml}</div></div>
+          ${scoreHtml}
+        </div>`;
+      }
+
+      // ==================== PRINT REPORTS ====================
+      function printReport(s) {
+        if (!s) return;
+        const g = normalizeGrading(s.grading);
+        const area = document.getElementById('print-report-area');
+        area.innerHTML = `<div style="font-family:sans-serif;max-width:750px;margin:auto;">
+          <h2 style="text-align:center;color:#1B4332;">รายงานปฏิบัติการเคมี ม.4 — Green Micro-Solution Lab</h2>
+          <p style="text-align:center;">ภาคเรียน ${s.termName} | ห้อง ${s.classroom} เลขที่ ${s.groupNo} | รหัส ${s.refCode}</p>
+          <p><b>ชื่อ-สกุล / สมาชิก:</b> ${s.members}</p><hr>
+          <h3>โมดูล 1: Micro-Laser Refractometer</h3>
+          <p><b>สมการกราฟ:</b> Δx = ${s.module1?.slope ?? '—'}C + (${s.module1?.intercept ?? '—'}) | <b>R²:</b> ${s.module1?.r2 ?? '—'}</p>
+          <p><b>สารผสม:</b> Δx = ${s.module1?.mixDx ?? '—'} ซม. → อ่านได้ <b>${s.module1?.mixConc ?? '—'} M</b> | <b>Unknown X:</b> Δx = ${s.module1?.unkDx ?? '—'} ซม. → อ่านได้ <b>${s.module1?.unkConc ?? '—'} M</b></p>
+          <h3>โมดูล 2: Micro-Cryoscopy Cup</h3>
+          <p><b>จุดเยือกแข็ง Tf (°C):</b> 0.0m = ${s.module2?.tfExp?.[0] ?? '—'} | 1.0m = ${s.module2?.tfExp?.[1] ?? '—'} | 2.0m = ${s.module2?.tfExp?.[2] ?? '—'} | 3.0m = ${s.module2?.tfExp?.[3] ?? '—'} (%Err = ${s.module2?.avgCryoError ?? '—'}%)</p>
+          <h3>ใบกิจกรรมฐาน CER</h3>
+          <p><b>Claim:</b> ${s.cer?.claim || '—'}</p><p><b>Evidence:</b> ${s.cer?.evidence || '—'}</p><p><b>Reasoning:</b> ${s.cer?.reasoning || '—'}</p>
+          ${g.graded ? `<hr><p><b>คะแนนประเมิน:</b> กราฟ1 (${g.g1}/5) + กราฟ2 (${g.g2}/5) + สารผสม (${g.mixScore}/5) + Unknown X (${g.unkScore}/5) + CER (${g.total}/9) = <b>${g.grandTotal} / 29 คะแนน</b></p><p><b>ข้อเสนอแนะครู:</b> ${g.feedback || '—'}</p>` : ''}
+        </div>`;
+        area.classList.remove('hidden');
+        window.print();
+        setTimeout(() => area.classList.add('hidden'), 500);
+      }
+
+      function printLiveStudentForm() {
+        const t = getActiveTerm();
+        const r = getRoomObj(t?.id, document.getElementById('stu-room').value);
+        printReport(buildPayload(r, t, parseInt(document.getElementById('stu-group').value, 10) || 0));
+      }
+
+      function printGradedSubmission() {
+        printReport(allSubmissions.find(s => s.id === currentGradingId));
+      }
+
+      // ==================== TEACHER ANSWER KEY VIEW (ALL 3 ACTIVITIES) ====================
+      function populateAnswerRoomSelect() {
+        const sel = document.getElementById('ans-room-select');
+        if (!sel) return;
+        const t = getActiveTerm();
+        if (!t) return;
+        const prev = sel.value;
+        sel.innerHTML = t.classrooms.map(r => `<option value="${r.id}">${r.name} (สารผสม ${r.mixKey.toFixed(2)} M • Unknown X ${r.unknownKey.toFixed(2)} M)</option>`).join('');
+        if (prev && t.classrooms.some(r => r.id === prev)) sel.value = prev;
+      }
+
+      function switchAnswerSubTab(n) {
+        ansActiveSubTab = n;
+        ansStackAll = false;
+        document.getElementById('btn-ans-stack-toggle').textContent = '📑 แสดงทั้งหมด 3 กิจกรรมพร้อมกัน';
+        document.getElementById('ans-subtabs-nav').classList.remove('hidden');
+        [1, 2, 3].forEach(i => {
+          document.getElementById(`ans-tab-${i}`).classList.toggle('hidden', i !== n);
+          document.getElementById(`ans-tab-btn-${i}`).classList.toggle('active', i === n);
+        });
+        drawAllVisibleCharts();
+      }
+
+      function toggleAnswerKeyLayout() {
+        ansStackAll = !ansStackAll;
+        const btn = document.getElementById('btn-ans-stack-toggle');
+        const nav = document.getElementById('ans-subtabs-nav');
+        if (ansStackAll) {
+          btn.textContent = '📑 แยกแสดงทีละแท็บ (3 แท็บ)';
+          nav.classList.add('hidden');
+          [1, 2, 3].forEach(i => document.getElementById(`ans-tab-${i}`).classList.remove('hidden'));
+        } else {
+          switchAnswerSubTab(ansActiveSubTab);
+          return;
+        }
+        drawAllVisibleCharts();
+      }
+
+      function renderTeacherAnswerKey() {
+        populateAnswerRoomSelect();
+        const t = getActiveTerm();
+        const room = getRoomObj(t?.id, document.getElementById('ans-room-select')?.value) || t?.classrooms?.[0];
+        const mixKey = room ? room.mixKey : 1.50;
+        const unkKey = room ? room.unknownKey : 1.20;
+        if (document.getElementById('ans-t2-room-name')) {
+          document.getElementById('ans-t2-room-name').textContent = room ? room.name : 'ม.4/1';
+        }
+
+        const stdRows = [
+          { c: '0.0 M', mix: '0.0 + 4.0', pos: '5.0', dx: '0.0', obs: 'จุดอ้างอิงเริ่มต้น (น้ำกลั่นบริสุทธิ์)' },
+          { c: '0.5 M', mix: '1.0 + 3.0', pos: '6.0', dx: '1.0', obs: 'จุดแสงเลื่อนขยับออกด้านข้าง' },
+          { c: '1.0 M', mix: '2.0 + 2.0', pos: '7.0', dx: '2.0', obs: 'จุดแสงเลื่อนเพิ่มขึ้นตามความเข้มข้น' },
+          { c: '1.5 M', mix: '3.0 + 1.0', pos: '8.1', dx: '3.1', obs: 'จุดแสงเลื่อนเพิ่มขึ้นตามความเข้มข้น' },
+          { c: '2.0 M', mix: '4.0 + 0.0', pos: '9.2', dx: '4.2', obs: 'ความเข้มข้นสูงสุด (รอเย็นเท่าอุณหภูมิห้อง)' }
+        ];
+        document.getElementById('ans-m1-std-tbody').innerHTML = stdRows.map(r => `
+          <tr>
+            <td class="font-bold text-sci">${r.c}</td>
+            <td class="text-xs text-muted">${r.mix}</td>
+            <td><span class="ans-val-box">${r.pos}</span></td>
+            <td class="calc-cell">${r.dx}</td>
+            <td class="text-left text-xs" style="padding-left:8px;">${r.obs}</td>
+          </tr>`).join('');
+
+        const mixDx = Number((2.10 * mixKey - 0.04).toFixed(1));
+        const mixPos = Number((5.0 + mixDx).toFixed(1));
+        const mixRead = mixKey === 1.50 ? 1.48 : Number(((mixDx + 0.04) / 2.10).toFixed(2));
+        const mixErr = ((Math.abs(mixRead - mixKey) / mixKey) * 100).toFixed(1);
+
+        const unkDx = unkKey === 1.20 ? 2.5 : Number((2.10 * unkKey - 0.04).toFixed(1));
+        const unkPos = Number((5.0 + unkDx).toFixed(1));
+        const unkRead = unkKey === 1.20 ? 1.20 : Number(((unkDx + 0.04) / 2.10).toFixed(2));
+        const unkErr = ((Math.abs(unkRead - unkKey) / unkKey) * 100).toFixed(1);
+
+        document.getElementById('ans-m1-t2-tbody').innerHTML = `
+          <tr>
+            <td class="text-left font-bold text-sci" style="padding-left:12px;">1. สารละลายผสม (1.0 M + 2.0 M อย่างละ 2.0 mL)</td>
+            <td class="font-bold text-sci">${mixKey.toFixed(2)} M</td>
+            <td><span class="ans-val-box">${mixPos.toFixed(1)}</span></td>
+            <td class="calc-cell">${mixDx.toFixed(1)}</td>
+            <td><span class="ans-val-box">${mixRead.toFixed(2)}</span></td>
+            <td class="calc-cell"><span class="badge badge-ok">Err ${mixErr}% • ผ่านเกณฑ์ (แม่นยำสูง)</span></td>
+          </tr>
+          <tr>
+            <td class="text-left font-bold text-rose" style="padding-left:12px;">2. น้ำเชื่อมปริศนา (Unknown Solution X)</td>
+            <td class="font-bold text-rose">${unkKey.toFixed(2)} M</td>
+            <td><span class="ans-val-box">${unkPos.toFixed(1)}</span></td>
+            <td class="calc-cell">${unkDx.toFixed(1)}</td>
+            <td><span class="ans-val-box">${unkRead.toFixed(2)}</span></td>
+            <td class="calc-cell"><span class="badge badge-ok">Err ${unkErr}% • ผ่านเกณฑ์ (แม่นยำสูง)</span></td>
+          </tr>`;
+
+        ansLaserState = {
+          pts: [{ x: 0.0, y: 0.0 }, { x: 0.5, y: 1.0 }, { x: 1.0, y: 2.0 }, { x: 1.5, y: 3.1 }, { x: 2.0, y: 4.2 }],
+          trend: [{ x: 0, y: -0.04 }, { x: 2.2, y: 2.10 * 2.2 - 0.04 }],
+          mixPt: [{ x: mixRead, y: mixDx }],
+          unkPt: [{ x: unkRead, y: unkDx }],
+          maxY: Math.max(5.0, Math.ceil((Math.max(4.6, mixDx + 0.5, unkDx + 0.5)) * 2) / 2)
+        };
+
+        document.getElementById('ans-m2-temp-tbody').innerHTML = TIME_POINTS.map((sec, r) => {
+          const isPlateau = sec >= 90 && sec <= 150;
+          return `<tr class="${isPlateau ? 'plateau-row' : ''}">
+            <td class="font-bold">${sec}</td>
+            <td>${ansCryoState.m0[r].toFixed(1)}</td>
+            <td>${ansCryoState.m1[r].toFixed(1)}</td>
+            <td>${ansCryoState.m2[r].toFixed(1)}</td>
+            <td>${ansCryoState.m3[r].toFixed(1)}</td>
+            <td class="text-left text-xs" style="padding-left:8px;">${ANS_CRYO_OBS[r]}</td>
+          </tr>`;
+        }).join('');
+
+        drawAllVisibleCharts();
+      }
+
+      function printTeacherAnswerKey() {
+        const t = getActiveTerm();
+        const room = getRoomObj(t?.id, document.getElementById('ans-room-select')?.value) || t?.classrooms?.[0];
+        const unkKey = room ? room.unknownKey : 1.20;
+        const area = document.getElementById('print-report-area');
+        area.innerHTML = `<div style="font-family:sans-serif;max-width:800px;margin:auto;font-size:13px;">
+          <h2 style="text-align:center;color:#1B4332;margin-bottom:4px;">คู่มือเฉลยปฏิบัติการเคมี ม.4 — Green Micro-Solution Lab</h2>
+          <p style="text-align:center;margin-top:0;">ภาคเรียน ${t?.name || '2/2569'} | ห้องเรียน ${room?.name || 'ม.4/1'} (เฉลย Unknown X = ${unkKey.toFixed(2)} M)</p><hr>
+          <h3>โมดูล 1: Micro-Laser Refractometer</h3>
+          <p><b>สารมาตรฐาน (0.0–2.0 M):</b> ตำแหน่งจุดแสง 5.0, 6.0, 7.0, 8.1, 9.2 ซม. → Δx = 0.0, 1.0, 2.0, 3.1, 4.2 ซม.</p>
+          <p><b>สมการกราฟมาตรฐาน:</b> Δx = 2.10C - 0.04 | Slope = 2.10 ซม./M | Intercept = -0.04 ซม. | R² = 0.9994</p>
+          <p><b>ตารางที่ 2:</b> สารละลายผสม (1.50 M) จุดแสง 8.1 ซม. (Δx = 3.1 ซม.) อ่านได้ 1.48 M (Err 1.3%) | น้ำเชื่อมปริศนา X (${unkKey.toFixed(2)} M)</p><hr>
+          <h3>โมดูล 2: Micro-Cryoscopy Cup (อ่างน้ำแข็ง–เกลือ 3:1 = -13.2 °C)</h3>
+          <p><b>จุดเยือกแข็ง Tf (ช่วงคงที่ 90–150 วินาที):</b> 0.0 m = 0.0 °C | 1.0 m = -1.8 °C (ΔTf = 1.80) | 2.0 m = -3.6 °C (ΔTf = 3.60) | 3.0 m = -5.4 °C (ΔTf = 5.40) | Kf เฉลี่ย = 1.80 °C/m (Err 3.2%)</p><hr>
+          <h3>แนวคำตอบใบกิจกรรม CER</h3>
+          <p><b>Claim:</b> สูตรที่เบี่ยงเบนแสงเลเซอร์มากกว่าคือสูตรที่เข้มข้นกว่า และจะแข็งตัวช้ากว่าเมื่อนำไปทำไอศกรีมหรือสเลอปี้</p>
+          <p><b>Evidence:</b> โมดูล 1: 2.0 M มี Δx = 4.2 ซม. มากกว่า 1.0 M (2.0 ซม.) | โมดูล 2: ซูโครส 3.0 m มี Tf = -5.4 °C ต่ำกว่า 1.0 m (-1.8 °C)</p>
+          <p><b>Reasoning:</b> ความเข้มข้นสูงขึ้นเพิ่มดัชนีหักเหแสง (n) และตามสมบัติคอลลิเกทีฟ (ΔTf = Kf·m) โมเลกุลซูโครสขัดขวางการเกิดผลึกน้ำแข็ง</p>
+          <p><b>ข้อสังเกตครู (แล็บจริง):</b> ซูโครส 2.0 m (~ -4.5 °C) และ 3.0 m (~ -7.5 °C) จะต่ำกว่าค่าอุดมคติจากแรงดึงดูดน้ำ (Hydration)</p>
+        </div>`;
+        area.classList.remove('hidden');
+        window.print();
+        setTimeout(() => area.classList.add('hidden'), 500);
+      }
+
+      // ==================== TEACHER DASHBOARD & GRADING ====================
+      function normalizeGrading(g) {
+        const gr = g || {};
+        const g1 = Number(gr.g1 || 0);
+        const g2 = Number(gr.g2 || 0);
+        const mixScore = Number(gr.mixScore || 0);
+        const unkScore = Number(gr.unkScore || 0);
+        const labTotal = Number((g1 + g2 + mixScore + unkScore).toFixed(1));
+        const c = Number(gr.c || 0);
+        const e = Number(gr.e || 0);
+        const r = Number(gr.r || 0);
+        const total = c + e + r;
+        const grandTotal = Number((labTotal + total).toFixed(1));
+        return { graded: Boolean(gr.graded), g1, g2, mixScore, unkScore, labTotal, c, e, r, total, grandTotal, feedback: gr.feedback || '' };
+      }
+
+      function renderTeacherTermFilter() {
+        const sel = document.getElementById('t-filter-term');
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = hubConfig.terms.map(t => `<option value="${t.id}">${t.name}${t.id === hubConfig.activeTermId ? ' (ปัจจุบัน)' : ''}</option>`).join('');
+        sel.value = (prev && hubConfig.terms.some(t => t.id === prev)) ? prev : hubConfig.activeTermId;
+        populateTeacherRoomFilter();
+      }
+
+      function onTeacherTermFilterChange() {
+        populateTeacherRoomFilter();
+        renderTeacherAnalytics();
+      }
+
+      function populateTeacherRoomFilter() {
+        const tid = document.getElementById('t-filter-term')?.value || hubConfig.activeTermId;
+        const t = getTermById(tid);
+        const sel = document.getElementById('t-filter-room');
+        if (!sel || !t) return;
+        sel.innerHTML = `<option value="ALL">ทุกห้องเรียน</option>` + t.classrooms.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+      }
+
+      function getFilteredSubs() {
+        const tid = document.getElementById('t-filter-term')?.value || hubConfig.activeTermId;
+        const rid = document.getElementById('t-filter-room')?.value || 'ALL';
+        const q = (document.getElementById('t-search')?.value || '').trim().toLowerCase();
+        const filtered = allSubmissions.filter(s =>
+          s.termId === tid &&
+          (rid === 'ALL' || s.roomId === rid || s.classroom === getRoomObj(tid, rid)?.name) &&
+          (!q || (s.members || '').toLowerCase().includes(q) || String(s.groupNo).includes(q))
+        );
+        return sortSubmissionsByNumber(filtered);
+      }
+
+      function calcMixErr(s) {
+        const r = getRoomObj(s.termId, s.roomId || s.classroom);
+        const key = (r && typeof r.mixKey === 'number') ? r.mixKey : 1.50;
+        const c = s.module1?.mixConc;
+        if (c == null || isNaN(c) || key <= 0) return { key, err: null };
+        return { key, err: Number(((Math.abs(c - key) / key) * 100).toFixed(2)) };
+      }
+
+      function calcUnkErr(s) {
+        const r = getRoomObj(s.termId, s.roomId || s.classroom);
+        const key = r ? r.unknownKey : 1.20;
+        const c = s.module1?.unkConc;
+        if (c == null || isNaN(c) || key <= 0) return { key, err: null };
+        return { key, err: Number(((Math.abs(c - key) / key) * 100).toFixed(2)) };
+      }
+
+      function updateQuickScoreButton() {
+        const btn = document.getElementById('btn-quick-score-toggle');
+        if (!btn) return;
+        const tid = document.getElementById('t-filter-term')?.value || hubConfig.activeTermId;
+        const rid = document.getElementById('t-filter-room')?.value || 'ALL';
+        const t = getTermById(tid);
+        if (!t) return;
+        if (rid === 'ALL') {
+          const anyOpen = t.classrooms.some(r => r.allowViewScore);
+          btn.textContent = anyOpen ? '👁️ ผลคะแนนทุกห้อง: เปิดอยู่ (กดปิด)' : '🔒 ผลคะแนนทุกห้อง: ปิดอยู่ (กดเปิด)';
+        } else {
+          const r = getRoomObj(tid, rid);
+          if (r) btn.textContent = r.allowViewScore ? `👁️ ผลคะแนน ${r.name}: เปิดอยู่` : `🔒 ผลคะแนน ${r.name}: ปิดอยู่`;
+        }
+      }
+
+      function quickToggleScoreVisibility() {
+        const tid = document.getElementById('t-filter-term')?.value || hubConfig.activeTermId;
+        const rid = document.getElementById('t-filter-room')?.value || 'ALL';
+        const t = getTermById(tid);
+        if (!t) return;
+        if (rid === 'ALL') {
+          const nextState = !t.classrooms.some(r => r.allowViewScore);
+          t.classrooms.forEach(r => { r.allowViewScore = nextState; });
+          saveHubConfig();
+          showToast(nextState ? 'เปิดให้นักเรียนทุกห้องในภาคเรียนนี้ดูผลคะแนนแล้ว' : 'ปิดการดูผลคะแนนทุกห้องในภาคเรียนนี้แล้ว');
+        } else {
+          const r = getRoomObj(tid, rid);
+          if (r) {
+            r.allowViewScore = !r.allowViewScore;
+            saveHubConfig();
+            showToast(r.allowViewScore ? `เปิดให้นักเรียนห้อง ${r.name} ดูผลคะแนนแล้ว` : `ปิดการดูผลคะแนนห้อง ${r.name} แล้ว`);
+          }
+        }
+      }
+
+      function renderTeacherAnalytics() {
+        updateQuickScoreButton();
+        const list = getFilteredSubs();
+        document.getElementById('kpi-total').textContent = list.length;
+        const errs = list.map(s => calcUnkErr(s).err).filter(v => v !== null);
+        document.getElementById('kpi-unk-err').textContent = errs.length ? `${(errs.reduce((a, b) => a + b, 0) / errs.length).toFixed(2)}%` : '—';
+        const gr = list.filter(s => s.grading?.graded);
+        document.getElementById('kpi-cer-avg').textContent = gr.length ? (gr.reduce((a, b) => a + normalizeGrading(b.grading).grandTotal, 0) / gr.length).toFixed(1) : '—';
+        document.getElementById('kpi-graded').textContent = `${gr.length} / ${list.length}`;
+
+        teacherBarState = {
+          labels: list.map(s => `${s.classroom} ล.${s.groupNo}`),
+          errData: list.map(s => calcUnkErr(s).err ?? 0),
+          scoreData: list.map(s => s.grading?.graded ? normalizeGrading(s.grading).grandTotal : 0)
+        };
+        if (currentMode === 'teacher') drawTeacherBarChart();
+
+        const tb = document.getElementById('teacher-table-body');
+        if (!tb) return;
+        if (!list.length) {
+          tb.innerHTML = '<tr><td colspan="10" style="padding:24px;color:var(--slate-500);">ยังไม่มีรายการส่งงาน</td></tr>';
+          return;
+        }
+        tb.innerHTML = list.map(s => {
+          const mInfo = calcMixErr(s), uInfo = calcUnkErr(s), g = normalizeGrading(s.grading);
+          return `<tr>
+            <td class="font-bold text-sci">${s.classroom} เลขที่ ${s.groupNo}</td>
+            <td class="text-left text-xs" style="padding-left:10px;">${s.members || '—'}</td>
+            <td class="font-bold">${s.module1?.r2 ?? '—'}</td>
+            <td class="text-xs"><b>${s.module1?.mixConc ?? '—'}</b> / ${mInfo.key.toFixed(2)} M<br><span class="font-bold ${mInfo.err !== null && mInfo.err <= 10 ? 'text-sci' : 'text-rose'}">${mInfo.err !== null ? mInfo.err + '%' : '—'}</span></td>
+            <td class="text-xs"><b>${s.module1?.unkConc ?? '—'}</b> / ${uInfo.key.toFixed(2)} M<br><span class="font-bold ${uInfo.err !== null && uInfo.err <= 10 ? 'text-sci' : 'text-rose'}">${uInfo.err !== null ? uInfo.err + '%' : '—'}</span></td>
+            <td class="font-bold text-sci">${g.graded ? `${g.labTotal}/20` : '—'}</td>
+            <td class="font-bold">${g.graded ? `${g.total}/9` : '—'}</td>
+            <td class="font-bold text-sci">${g.graded ? `${g.grandTotal}/29` : '—'}</td>
+            <td>${g.graded ? '<span class="badge badge-ok">ตรวจแล้ว</span>' : '<span class="badge badge-warn">รอตรวจ</span>'}</td>
+            <td><div class="flex justify-center gap-1"><button type="button" class="btn btn-sm btn-primary" onclick="openGradeModal('${s.id}')">ตรวจงาน/ดูกราฟ</button><button type="button" class="btn btn-sm btn-rose-outline" onclick="requestDeleteSub('${s.id}')">ลบ</button></div></td>
+          </tr>`;
+        }).join('');
+      }
+
+      function renderTermsManager() {
+        const grid = document.getElementById('terms-list-grid');
+        if (!grid) return;
+        grid.innerHTML = hubConfig.terms.map(t => {
+          const act = t.id === hubConfig.activeTermId, man = t.id === managedTermId;
+          return `<div onclick="selectManagedTerm('${t.id}')" class="term-card ${man ? 'managed' : ''}">
+            <div class="flex justify-between mb-2"><strong class="text-sci">ภาคเรียน ${t.name}</strong>${act ? '<span class="badge badge-ok">Active</span>' : ''}</div>
+            <div class="text-xs text-muted mb-3">จำนวนห้องเรียน: <b>${t.classrooms.length} ห้อง</b></div>
+            <div class="flex gap-2" onclick="event.stopPropagation()">
+              ${!act ? `<button type="button" class="btn btn-sm btn-primary" style="flex:1;" onclick="setActiveTerm('${t.id}')">ตั้งเป็น Active</button>` : '<span class="text-xs font-bold text-sci" style="flex:1;">ใช้งานอยู่หน้านักเรียน</span>'}
+              <button type="button" class="btn btn-sm btn-rose-outline" onclick="requestDeleteTerm('${t.id}')">🗑️</button>
+            </div></div>`;
+        }).join('');
+
+        const term = getTermById(managedTermId);
+        document.getElementById('manage-term-title').textContent = term ? term.name : '';
+        const rg = document.getElementById('classrooms-manage-grid');
+        if (rg && term) {
+          rg.innerHTML = term.classrooms.map(r => `<div class="room-card space-y-3">
+            <div class="flex justify-between items-center">
+              <input type="text" value="${r.name}" onchange="updateRoom('${r.id}','name',this.value)" class="font-bold text-sci text-base" style="border:none;border-bottom:1px dashed var(--slate-300);width:105px;">
+              <div class="flex gap-1"><button type="button" class="btn btn-sm btn-soft" onclick="openQrModal('${term.id}','${r.id}')">ลิงก์ห้อง</button><button type="button" class="btn btn-sm btn-rose-outline" onclick="requestDeleteRoom('${r.id}')">🗑️</button></div>
+            </div>
+            <div class="grid grid-2" style="gap:8px;">
+              <div style="background:var(--g50);padding:7px 9px;border-radius:10px;border:1px solid var(--g200);">
+                <div class="text-xs font-bold text-sci">เฉลยสารผสม (M):</div>
+                <input type="number" step="0.05" value="${(r.mixKey ?? 1.50).toFixed(2)}" onchange="updateRoom('${r.id}','mixKey',this.value)" class="std-input text-center font-bold w-full mt-1" style="padding:4px;">
+              </div>
+              <div style="background:#FFFBEB;padding:7px 9px;border-radius:10px;border:1px solid #FCD34D;">
+                <div class="text-xs font-bold" style="color:#92400E;">เฉลยลับ Unknown X (M):</div>
+                <input type="number" step="0.05" value="${r.unknownKey.toFixed(2)}" onchange="updateRoom('${r.id}','unknownKey',this.value)" class="std-input text-center font-bold w-full mt-1" style="padding:4px;">
+              </div>
+            </div>
+            <div class="space-y-3 text-xs">
+              <label class="stat-box flex justify-between items-center" style="cursor:pointer;"><span>เปิดรับส่งงานรายห้อง</span><input type="checkbox" ${r.isOpen ? 'checked' : ''} onchange="updateRoom('${r.id}','isOpen',this.checked)"></label>
+              <label class="stat-box flex justify-between items-center" style="cursor:pointer;"><span>เผยเฉลยสารละลายผสมให้นักเรียน</span><input type="checkbox" ${r.revealMixKey ? 'checked' : ''} onchange="updateRoom('${r.id}','revealMixKey',this.checked)"></label>
+              <label class="stat-box flex justify-between items-center" style="cursor:pointer;"><span>เผยเฉลยน้ำเชื่อมปริศนาให้นักเรียน</span><input type="checkbox" ${r.revealKey ? 'checked' : ''} onchange="updateRoom('${r.id}','revealKey',this.checked)"></label>
+              <label class="stat-box stat-box-purple flex justify-between items-center" style="cursor:pointer;"><span class="font-bold" style="color:#5B21B6;">เปิดให้นักเรียนดูผลคะแนน</span><input type="checkbox" ${r.allowViewScore ? 'checked' : ''} onchange="updateRoom('${r.id}','allowViewScore',this.checked)"></label>
+            </div></div>`).join('');
+        }
+      }
+
+      function selectManagedTerm(tid) {
+        managedTermId = tid;
+        renderTermsManager();
+      }
+
+      function setActiveTerm(tid) {
+        hubConfig.activeTermId = tid;
+        saveHubConfig();
+        showToast('เปลี่ยนภาคเรียนปัจจุบันแล้ว');
+      }
+
+      function createTerm() {
+        const name = document.getElementById('new-term-name').value.trim();
+        if (!name) { showToast('กรุณากรอกชื่อภาคเรียน', 'error'); return; }
+        const nt = {
+          id: 'term_' + Date.now(),
+          name,
+          classrooms: [{ id: 'r_' + Date.now(), name: 'ม.4/1', mixKey: 1.50, revealMixKey: false, unknownKey: 1.20, isOpen: true, revealKey: false, allowViewScore: false }]
+        };
+        hubConfig.terms.push(nt);
+        managedTermId = nt.id;
+        document.getElementById('new-term-name').value = '';
+        saveHubConfig();
+        showToast(`เพิ่มภาคเรียน ${name} แล้ว`);
+      }
+
+      function requestDeleteTerm(tid) {
+        if (hubConfig.terms.length <= 1) { showToast('ต้องมีอย่างน้อย 1 ภาคเรียน', 'error'); return; }
+        openConfirmModal('ลบภาคเรียน', 'ต้องการลบภาคเรียนนี้ใช่หรือไม่?', () => {
+          hubConfig.terms = hubConfig.terms.filter(x => x.id !== tid);
+          if (hubConfig.activeTermId === tid) hubConfig.activeTermId = hubConfig.terms[0].id;
+          if (managedTermId === tid) managedTermId = hubConfig.terms[0].id;
+          saveHubConfig();
+        });
+      }
+
+      function addClassroomToManagedTerm() {
+        const name = document.getElementById('new-room-name').value.trim();
+        const mixKey = parseFloat(document.getElementById('new-room-mix-key').value) || 1.50;
+        const key = parseFloat(document.getElementById('new-room-key').value);
+        if (!name || isNaN(key) || key <= 0) { showToast('กรุณากรอกชื่อห้องและเฉลย Unknown X ให้ถูกต้อง', 'error'); return; }
+        getTermById(managedTermId).classrooms.push({
+          id: 'r_' + Date.now(),
+          name,
+          mixKey: Number(mixKey.toFixed(2)),
+          revealMixKey: false,
+          unknownKey: Number(key.toFixed(2)),
+          isOpen: true,
+          revealKey: false,
+          allowViewScore: false
+        });
+        document.getElementById('new-room-name').value = '';
+        document.getElementById('new-room-key').value = '';
+        saveHubConfig();
+        showToast(`เพิ่มห้อง ${name} แล้ว`);
+      }
+
+      function updateRoom(rid, f, v) {
+        const r = getTermById(managedTermId)?.classrooms.find(x => x.id === rid);
+        if (!r) return;
+        if (f === 'unknownKey' || f === 'mixKey') {
+          const n = parseFloat(v);
+          if (!isNaN(n) && n > 0) r[f] = Number(n.toFixed(2));
+        } else if (f === 'name') {
+          if (v.trim()) r.name = v.trim();
+        } else {
+          r[f] = Boolean(v);
+        }
+        saveHubConfig();
+        showToast(`อัปเดตห้อง ${r.name} แล้ว`);
+      }
+
+      function requestDeleteRoom(rid) {
+        const t = getTermById(managedTermId);
+        if (t.classrooms.length <= 1) { showToast('ต้องมีอย่างน้อย 1 ห้องเรียน', 'error'); return; }
+        openConfirmModal('ลบห้องเรียน', 'ต้องการลบห้องเรียนนี้ใช่หรือไม่?', () => {
+          t.classrooms = t.classrooms.filter(x => x.id !== rid);
+          saveHubConfig();
+        });
+      }
+
+      function openQrModal(tid, rid) {
+        const t = getTermById(tid), r = getRoomObj(tid, rid);
+        if (!t || !r) return;
+        currentQrUrl = `${window.location.href.split('?')[0]}?term=${encodeURIComponent(t.id)}&room=${encodeURIComponent(r.id)}`;
+        document.getElementById('qr-room-title').textContent = `ห้องเรียน ${r.name}`;
+        document.getElementById('qr-term-subtitle').textContent = `ภาคเรียน ${t.name}`;
+        document.getElementById('qr-url-text').textContent = currentQrUrl;
+        document.getElementById('qr-modal').classList.remove('hidden');
+      }
+
+      function closeQrModal() {
+        document.getElementById('qr-modal').classList.add('hidden');
+      }
+
+      function copyQrUrl() {
+        copyText(currentQrUrl);
+        showToast('คัดลอกลิงก์ห้องเรียนแล้ว');
+      }
+
+      function saveNewTeacherPin() {
+        const o = document.getElementById('sec-old-pin').value.trim();
+        const n = document.getElementById('sec-new-pin').value.trim();
+        const c = document.getElementById('sec-confirm-pin').value.trim();
+        if (o !== String(hubConfig.teacherPin || DEFAULT_PIN)) { showToast('รหัสผ่านเดิมไม่ถูกต้อง', 'error'); return; }
+        if (n.length < 4 || n !== c) { showToast('รหัสผ่านใหม่ต้องมีอย่างน้อย 4 ตัวอักษรและตรงกัน', 'error'); return; }
+        hubConfig.teacherPin = n;
+        saveHubConfig();
+        showToast('เปลี่ยนรหัสผ่านสำเร็จ');
+      }
+
+      function resetTeacherPinDefault() {
+        hubConfig.teacherPin = DEFAULT_PIN;
+        saveHubConfig();
+        showToast('รีเซ็ตรหัสผ่านกลับเป็นค่าเริ่มต้นเรียบร้อย');
+      }
+
+      function saveGoogleSheetUrl() {
+        hubConfig.googleSheetUrl = document.getElementById('gsheet-url-input').value.trim();
+        saveHubConfig();
+        showToast('บันทึกลิงก์ Google Sheets แล้ว');
+      }
+
+      function copyAppsScriptCode() {
+        copyText(document.getElementById('apps-script-code').textContent);
+        showToast('คัดลอกโค้ด Apps Script แล้ว');
+      }
+
+      function exportAllJSON() {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify({ config: hubConfig, submissions: sortSubmissionsByNumber(allSubmissions) }, null, 2)], { type: 'application/json' }));
+        a.download = `GMSL_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+      }
+
+      function importAllJSON(ev) {
+        const f = ev.target.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = e => {
+          try {
+            const p = JSON.parse(e.target.result);
+            if (!p.config || !Array.isArray(p.submissions)) throw new Error();
+            p.config.terms.forEach(t => { t.classrooms = (t.classrooms || []).map(normalizeClassroom); });
+            hubConfig = p.config;
+            allSubmissions = sortSubmissionsByNumber(p.submissions);
+            managedTermId = hubConfig.activeTermId || hubConfig.terms[0].id;
+            saveHubConfig();
+            showToast('นำเข้าข้อมูลสำเร็จ');
+          } catch (err) {
+            showToast('ไฟล์ไม่ถูกต้อง', 'error');
+          }
+        };
+        r.readAsText(f);
+      }
+
+      function scoreFromError(err) {
+        if (err === null || err === undefined || isNaN(err)) return 0;
+        if (err <= 5) return 5;
+        if (err <= 10) return 4;
+        if (err <= 15) return 3;
+        if (err <= 25) return 2;
+        return 1;
+      }
+
+      function autoSuggestLabScores() {
+        const s = allSubmissions.find(x => x.id === currentGradingId);
+        if (!s) return;
+        const r2 = s.module1?.r2;
+        let g1 = 0;
+        if (r2 != null && !isNaN(r2)) {
+          if (r2 >= 0.99) g1 = 5;
+          else if (r2 >= 0.97) g1 = 4.5;
+          else if (r2 >= 0.95) g1 = 4;
+          else if (r2 >= 0.90) g1 = 3;
+          else g1 = 2;
+        }
+        const ct = s.module2?.cryoTemps || {};
+        const filled = ['m0', 'm1', 'm2', 'm3'].reduce((acc, k) => acc + (ct[k] || []).filter(v => v !== null && !isNaN(v)).length, 0);
+        let g2 = 0;
+        if (filled >= 60) g2 = 5;
+        else if (filled >= 40) g2 = 4;
+        else if (filled >= 20) g2 = 3;
+        else if (filled > 0) g2 = 2;
+
+        document.getElementById('score-g1').value = g1;
+        document.getElementById('score-g2').value = g2;
+        document.getElementById('score-mix').value = scoreFromError(calcMixErr(s).err);
+        document.getElementById('score-unk').value = scoreFromError(calcUnkErr(s).err);
+        updateAllScoreSums();
+        showToast('คำนวณคะแนนแนะนำเรียบร้อย (สามารถปรับแก้ได้)');
+      }
+
+      function openGradeModal(id) {
+        const s = allSubmissions.find(x => x.id === id);
+        if (!s) return;
+        currentGradingId = id;
+        const mInfo = calcMixErr(s), uInfo = calcUnkErr(s), gr = normalizeGrading(s.grading);
+        document.getElementById('grade-modal-title').textContent = `ตรวจงาน: ${s.classroom} เลขที่ ${s.groupNo}`;
+        document.getElementById('grade-modal-subtitle').textContent = `ชื่อ - นามสกุล: ${s.members} | รหัส: ${s.refCode}`;
+        document.getElementById('grade-metrics-row').innerHTML = `
+          <div class="stat-box"><span class="stat-label">R² โมดูล 1</span><span class="stat-val">${s.module1?.r2 ?? '—'}</span></div>
+          <div class="stat-box"><span class="stat-label">สารผสม (เฉลย ${mInfo.key.toFixed(2)} M)</span><span class="stat-val">${s.module1?.mixConc ?? '—'} M (${mInfo.err ?? '—'}%)</span></div>
+          <div class="stat-box"><span class="stat-label">Unknown X (เฉลย ${uInfo.key.toFixed(2)} M)</span><span class="stat-val">${s.module1?.unkConc ?? '—'} M (${uInfo.err ?? '—'}%)</span></div>
+          <div class="stat-box"><span class="stat-label">% Err จุดเยือกแข็ง</span><span class="stat-val">${s.module2?.avgCryoError ?? '—'}%</span></div>`;
+
+        document.getElementById('hint-g1').textContent = `R² = ${s.module1?.r2 ?? '—'} | Slope = ${s.module1?.slope ?? '—'}`;
+        const ct = s.module2?.cryoTemps || {};
+        const filled = ['m0', 'm1', 'm2', 'm3'].reduce((acc, k) => acc + (ct[k] || []).filter(v => v !== null && !isNaN(v)).length, 0);
+        document.getElementById('hint-g2').textContent = `บันทึกอุณหภูมิ ${filled}/68 จุด • %Err ΔTf = ${s.module2?.avgCryoError ?? '—'}%`;
+        document.getElementById('hint-mix').textContent = `อ่านได้ ${s.module1?.mixConc ?? '—'} M / เฉลย ${mInfo.key.toFixed(2)} M (Err ${mInfo.err ?? '—'}%)`;
+        document.getElementById('hint-unk').textContent = `อ่านได้ ${s.module1?.unkConc ?? '—'} M / เฉลย ${uInfo.key.toFixed(2)} M (Err ${uInfo.err ?? '—'}%)`;
+
+        document.getElementById('score-g1').value = gr.g1 || '';
+        document.getElementById('score-g2').value = gr.g2 || '';
+        document.getElementById('score-mix').value = gr.mixScore || '';
+        document.getElementById('score-unk').value = gr.unkScore || '';
+
+        document.getElementById('modal-cer-claim').textContent = s.cer?.claim || '—';
+        document.getElementById('modal-cer-evidence').textContent = s.cer?.evidence || '—';
+        document.getElementById('modal-cer-reasoning').textContent = s.cer?.reasoning || '—';
+        ['c', 'e', 'r'].forEach(k => document.querySelectorAll(`input[name="rubric-${k}"]`).forEach(rb => rb.checked = Number(rb.value) === (gr[k] || 0)));
+        document.getElementById('rubric-feedback').value = gr.feedback || '';
+        updateAllScoreSums();
+
+        const pts = STD_CONCS.map((c, i) => s.module1?.stdDx?.[i] != null ? { x: c, y: s.module1.stdDx[i] } : null).filter(Boolean);
+        const trend = (s.module1?.slope != null && s.module1?.intercept != null) ? [{ x: 0, y: s.module1.intercept }, { x: 2.2, y: s.module1.slope * 2.2 + s.module1.intercept }] : [];
+        const mixPt = (s.module1?.mixConc != null && s.module1?.mixDx != null) ? [{ x: s.module1.mixConc, y: s.module1.mixDx }] : [];
+        const unkPt = (s.module1?.unkConc != null && s.module1?.unkDx != null) ? [{ x: s.module1.unkConc, y: s.module1.unkDx }] : [];
+        let maxY = 5.0;
+        [...pts, ...trend, ...mixPt, ...unkPt].forEach(p => { if (p.y > maxY) maxY = p.y + 0.5; });
+        modalLaserState = { pts, trend, mixPt, unkPt, maxY: Math.ceil(maxY * 2) / 2 };
+        modalCryoState = s.module2?.cryoTemps || { m0: [], m1: [], m2: [], m3: [] };
+
+        document.getElementById('grade-modal').classList.remove('hidden');
+        drawAllVisibleCharts();
+      }
+
+      function closeGradeModal() {
+        document.getElementById('grade-modal').classList.add('hidden');
+        currentGradingId = null;
+      }
+
+      function clampScore5(elId) {
+        let v = parseFloat(document.getElementById(elId)?.value);
+        if (isNaN(v) || v < 0) return 0;
+        if (v > 5) v = 5;
+        return v;
+      }
+
+      function updateAllScoreSums() {
+        const g1 = clampScore5('score-g1');
+        const g2 = clampScore5('score-g2');
+        const mix = clampScore5('score-mix');
+        const unk = clampScore5('score-unk');
+        const labTotal = Number((g1 + g2 + mix + unk).toFixed(1));
+        const cerSum = ['c', 'e', 'r'].reduce((acc, k) => acc + Number(document.querySelector(`input[name="rubric-${k}"]:checked`)?.value || 0), 0);
+        const grand = Number((labTotal + cerSum).toFixed(1));
+        document.getElementById('lab-part-score').textContent = labTotal;
+        document.getElementById('rubric-total-score').textContent = cerSum;
+        document.getElementById('grand-total-score').textContent = grand;
+      }
+
+      function saveGrade() {
+        const g1 = clampScore5('score-g1');
+        const g2 = clampScore5('score-g2');
+        const mixScore = clampScore5('score-mix');
+        const unkScore = clampScore5('score-unk');
+        const c = Number(document.querySelector('input[name="rubric-c"]:checked')?.value || 0);
+        const e = Number(document.querySelector('input[name="rubric-e"]:checked')?.value || 0);
+        const r = Number(document.querySelector('input[name="rubric-r"]:checked')?.value || 0);
+        if (!c || !e || !r) {
+          showToast('กรุณาเลือกคะแนน CER ให้ครบทั้ง 3 ด้าน (Claim, Evidence, Reasoning)', 'error');
+          return;
+        }
+        const labTotal = Number((g1 + g2 + mixScore + unkScore).toFixed(1));
+        const total = c + e + r;
+        const grandTotal = Number((labTotal + total).toFixed(1));
+        const idx = allSubmissions.findIndex(x => x.id === currentGradingId);
+        if (idx !== -1) {
+          allSubmissions[idx].grading = {
+            graded: true,
+            g1,
+            g2,
+            mixScore,
+            unkScore,
+            labTotal,
+            c,
+            e,
+            r,
+            total,
+            grandTotal,
+            feedback: document.getElementById('rubric-feedback').value.trim()
+          };
+          persistLocalState();
+          renderTeacherAnalytics();
+        }
+        showToast(`บันทึกคะแนนรวม ${grandTotal} / 29 คะแนนเรียบร้อย`);
+        closeGradeModal();
+      }
+
+      function requestDeleteSub(id) {
+        openConfirmModal('ลบรายการส่งงาน', 'ต้องการลบรายการนี้ใช่หรือไม่?', () => {
+          allSubmissions = allSubmissions.filter(x => x.id !== id);
+          persistLocalState();
+          renderTeacherAnalytics();
+        });
+      }
+
+      function seedDemoSubmissions() {
+        const t = getTermById(document.getElementById('t-filter-term')?.value || hubConfig.activeTermId);
+        const rooms = t.classrooms;
+        const now = Date.now();
+        ['นายภูริภัทร์ โสภา, น.ส.ณัฐธิดา วงศ์คำ', 'น.ส.กมลชนก ทองดี, นายวรเมธ แสงจันทร์', 'น.ส.อภิญญา ใจงาม, นายรัฐภูมิ ชัยชนะ'].forEach((m, i) => {
+          const r = rooms[i % rooms.length];
+          const unk = Number((r.unknownKey + (i === 0 ? 0.02 : -0.03)).toFixed(2));
+          const mKey = typeof r.mixKey === 'number' ? r.mixKey : 1.50;
+          allSubmissions.push({
+            id: `demo_${now}_${i}`,
+            refCode: `DEMO-${i + 1}`,
+            termId: t.id,
+            termName: t.name,
+            roomId: r.id,
+            classroom: r.name,
+            groupNo: i + 1,
+            members: m,
+            submittedAt: now - i * 600000,
+            module1: {
+              stdPos: [5, 6, 7, 8.1, 9.2],
+              stdDx: [0, 1, 2, 3.1, 4.2],
+              slope: 2.1,
+              intercept: -0.04,
+              r2: 0.9994,
+              mixPos: 8.1,
+              mixDx: 3.1,
+              mixConc: Number((mKey - 0.02).toFixed(2)),
+              mixKey: mKey,
+              mixError: 1.33,
+              unkPos: 7.5,
+              unkDx: 2.5,
+              unkConc: unk,
+              unkKey: r.unknownKey
+            },
+            module2: {
+              cryoTemps: JSON.parse(JSON.stringify(ansCryoState)),
+              tfExp: [0, -1.8, -3.6, -5.4],
+              avgCryoError: 3.23
+            },
+            cer: {
+              claim: 'สูตรเข้มข้นกว่าเบี่ยงเบนแสงมากกว่าและแข็งตัวช้ากว่า',
+              evidence: '2.0 M เบี่ยงเบน 4.2 ซม. และ 3.0 m แข็งตัวที่ -5.4°C',
+              reasoning: 'สมบัติคอลลิเกทีฟและดัชนีหักเหแสง'
+            },
+            grading: i === 0
+              ? { graded: true, g1: 5, g2: 5, mixScore: 5, unkScore: 5, labTotal: 20, c: 3, e: 3, r: 3, total: 9, grandTotal: 29, feedback: 'กราฟและผลการทดลองแม่นยำยอดเยี่ยมมาก' }
+              : { graded: false, g1: 0, g2: 0, mixScore: 0, unkScore: 0, labTotal: 0, c: 0, e: 0, r: 0, total: 0, grandTotal: 0, feedback: '' }
+          });
+        });
+        persistLocalState();
+        renderTeacherAnalytics();
+        showToast('สร้างข้อมูลจำลอง (เรียงเลขที่ 1–3) เรียบร้อย');
+      }
+
+      // ==================== EXPORT CSV & GOOGLE SHEETS ====================
+      function getSheetExportData(list) {
+        const headers = [
+          'เวลาส่ง', 'รหัสอ้างอิง', 'ภาคเรียน', 'ห้องเรียน', 'เลขที่', 'ชื่อ-นามสกุล',
+          'R2 โมดูล1', 'สารผสม(M)', 'เฉลยสารผสม(M)', '%Err สารผสม',
+          'Unknown X(M)', 'เฉลย Unknown(M)', '%Err Unknown',
+          'Tf 3.0m(°C)', '%Err จุดเยือกแข็ง',
+          'กราฟ1(/5)', 'กราฟ2(/5)', 'สารผสม(/5)', 'น้ำเชื่อมX(/5)', 'CER(/9)', 'รวมสุทธิ(/29)',
+          'คอมเมนต์ครู', 'Claim', 'Evidence', 'Reasoning'
+        ];
+        const rows = list.map(s => {
+          const m = calcMixErr(s), u = calcUnkErr(s), g = normalizeGrading(s.grading);
+          return [
+            s.submittedAt ? new Date(s.submittedAt).toLocaleString('th-TH') : '',
+            s.refCode || '',
+            s.termName || '',
+            s.classroom || '',
+            Number(s.groupNo) || '',
+            s.members || '',
+            s.module1?.r2 ?? '',
+            s.module1?.mixConc ?? '',
+            m.key,
+            m.err ?? '',
+            s.module1?.unkConc ?? '',
+            u.key,
+            u.err ?? '',
+            s.module2?.tfExp?.[3] ?? '',
+            s.module2?.avgCryoError ?? '',
+            g.graded ? g.g1 : '',
+            g.graded ? g.g2 : '',
+            g.graded ? g.mixScore : '',
+            g.graded ? g.unkScore : '',
+            g.graded ? g.total : '',
+            g.graded ? g.grandTotal : '',
+            g.feedback || '',
+            s.cer?.claim || '',
+            s.cer?.evidence || '',
+            s.cer?.reasoning || ''
+          ];
+        });
+        return { headers, rows };
+      }
+
+      function exportTeacherCSV() {
+        const list = getFilteredSubs();
+        if (!list.length) { showToast('ไม่มีข้อมูลสำหรับส่งออก', 'error'); return; }
+        const { headers, rows } = getSheetExportData(list);
+        const csvLines = [
+          headers.join(','),
+          ...rows.map(r => r.map(v => typeof v === 'string' ? `"${v.replace(/"/g, '""').replace(/\r?\n/g, ' ')}"` : v).join(','))
+        ];
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' }));
+        a.download = `GMSL_Sorted_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        showToast('ส่งออกไฟล์ CSV เรียงตามเลขที่เรียบร้อย');
+      }
+
+      function copyTeacherTSVForSheets() {
+        const list = getFilteredSubs();
+        if (!list.length) { showToast('ไม่มีข้อมูลสำหรับคัดลอก', 'error'); return; }
+        const { headers, rows } = getSheetExportData(list);
+        const tsvLines = [
+          headers.join('\t'),
+          ...rows.map(r => r.map(v => String(v ?? '').replace(/[\t\r\n]+/g, ' ')).join('\t'))
+        ];
+        copyText(tsvLines.join('\n'));
+        showToast(`คัดลอกตารางเรียงเลขที่ (${list.length} รายการ) แล้ว เปิด Google Sheets แล้วกด Ctrl+V วางได้เลย`);
+      }
+
+      function syncFilteredToGoogleSheets() {
+        const list = getFilteredSubs();
+        if (!list.length) { showToast('ไม่มีข้อมูลสำหรับส่งไป Google Sheets', 'error'); return; }
+        if (!hubConfig.googleSheetUrl) {
+          showToast('กรุณากรอกและบันทึกลิงก์ Google Sheets Web App URL ก่อน', 'warning');
+          switchTeacherTab(5);
+          setTimeout(() => document.getElementById('gsheet-url-input')?.focus(), 60);
+          return;
+        }
+        const { rows } = getSheetExportData(list);
+        try {
+          fetch(hubConfig.googleSheetUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'bulkSync',
+              termName: getTermById(document.getElementById('t-filter-term')?.value || hubConfig.activeTermId)?.name || '',
+              rows
+            })
+          });
+          showToast(`ส่งข้อมูลเรียงตามเลขที่ (${list.length} รายการ) ไปยัง Google Sheets เรียบร้อยแล้ว`);
+        } catch (err) {
+          showToast('เกิดข้อผิดพลาดในการเชื่อมต่อ Google Sheets', 'error');
+        }
+      }
+
+      // ==================== EXPOSE ALL HANDLERS TO WINDOW ====================
+      Object.assign(window, {
+        handleModeToggleClick,
+        closePinModal,
+        verifyTeacherPin,
+        switchStudentTab,
+        switchTeacherTab,
+        clearFieldError,
+        handleStudentRoomChange,
+        scheduleDraftSave,
+        toggleCalibrationGuides,
+        exportCanvasPNG,
+        updateConcentrationReader,
+        applyReaderToTarget,
+        onModule1Input,
+        toggleStopwatch,
+        resetStopwatch,
+        onModule2TempInput,
+        onModule2SummaryInput,
+        pullEvidenceFromLab,
+        loadStudentDemo,
+        clearStudentForm,
+        submitStudentLab,
+        closeSubmitModal,
+        openStudentScoreModal,
+        closeStudentScoreModal,
+        renderStudentScoreResult,
+        printLiveStudentForm,
+        printGradedSubmission,
+        onTeacherTermFilterChange,
+        renderTeacherAnalytics,
+        quickToggleScoreVisibility,
+        seedDemoSubmissions,
+        exportTeacherCSV,
+        copyTeacherTSVForSheets,
+        syncFilteredToGoogleSheets,
+        openGradeModal,
+        closeGradeModal,
+        autoSuggestLabScores,
+        updateAllScoreSums,
+        saveGrade,
+        requestDeleteSub,
+        switchAnswerSubTab,
+        toggleAnswerKeyLayout,
+        renderTeacherAnswerKey,
+        printTeacherAnswerKey,
+        selectManagedTerm,
+        setActiveTerm,
+        createTerm,
+        requestDeleteTerm,
+        addClassroomToManagedTerm,
+        updateRoom,
+        requestDeleteRoom,
+        openQrModal,
+        closeQrModal,
+        copyQrUrl,
+        saveNewTeacherPin,
+        resetTeacherPinDefault,
+        exportAllJSON,
+        importAllJSON,
+        saveGoogleSheetUrl,
+        copyAppsScriptCode,
+        closeConfirmModal
+      });
+
+      // ==================== SAFE BOOTSTRAP ====================
+      function boot() {
+        try {
+          populateGroupSelects();
+          buildCryoTableRows();
+          attachLaserPointer();
+          document.getElementById('confirm-modal-ok')?.addEventListener('click', () => {
+            const fn = confirmCallback;
+            closeConfirmModal();
+            if (fn) fn();
+          });
+          loadLocalState();
+          refreshAllUI();
+          restoreStudentDraft();
+          try {
+            const p = new URLSearchParams(window.location.search);
+            if (p.get('term')) {
+              const f = hubConfig.terms.find(t => t.id === p.get('term') || t.name === p.get('term'));
+              if (f) { hubConfig.activeTermId = f.id; renderStudentRoomSelect(); }
+            }
+            if (p.get('room')) {
+              const sel = document.getElementById('stu-room');
+              for (let i = 0; i < sel.options.length; i++) {
+                if (sel.options[i].value === p.get('room')) { sel.selectedIndex = i; break; }
+              }
+            }
+          } catch (e) {}
+          handleStudentRoomChange();
+          updateModule2Chart();
+          updateModule2Summary();
+          drawAllVisibleCharts();
+          window.addEventListener('resize', drawAllVisibleCharts);
+        } catch (err) {
+          console.error('Initialization error:', err);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
